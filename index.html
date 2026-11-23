@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101318"><meta name="color-scheme" content="dark"><meta name="description" content="AB Studio, votre configuration personnelle pour Shadow."><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' blob: data:; frame-src 'none'; object-src 'none'; base-uri 'none'"><meta name="robots" content="noindex"><title>AB Studio — Mon emblème</title>
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101318;color:#edf2f9;--blue:#76b5ff;--muted:#9ba8ba;--line:#303947;--panel:#1a2028}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,label,input,select{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}a{color:var(--blue)}button{border:0}h1,h2,p{margin:0}[hidden]{display:none!important}.wrap{max-width:1040px;margin:auto;padding:0 26px 40px}.header{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}.brand{display:flex;align-items:center;gap:13px;font-size:13px;letter-spacing:2px;font-weight:650}.performance-logo{display:block;flex:none;width:58px;height:34px}.brand>span{white-space:nowrap}.pill{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#bac5d3;border:1px solid #465364;border-radius:20px;padding:9px 11px;white-space:nowrap}.connection-dot{width:6px;height:6px;flex:none;background:#8a98aa;border-radius:50%}.pill[data-connected=true]{color:#a7e6c7;border-color:#365b4d;background:#19362a55}.pill[data-connected=true] .connection-dot{background:#81dfb1;box-shadow:0 0 8px #81dfb133}.intro{padding:29px 0 24px}.intro small{font-size:10px;color:var(--blue);letter-spacing:2px}.intro h1{font-size:31px;line-height:1.2;letter-spacing:-1.1px;font-weight:550;margin-top:9px}.intro p{font-size:12px;line-height:1.65;color:var(--muted);margin-top:10px}.primary,.secondary,.plain{min-height:42px;border-radius:9px;padding:10px 14px;font-size:11px;font-weight:600}.primary{background:var(--blue);color:#112238}.secondary{background:#2a3442;border:1px solid #44546a}.plain{background:transparent;color:var(--muted)}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;overflow:hidden}.card-head{display:flex;align-items:center;justify-content:space-between;padding:21px 22px 0;gap:12px}.card-head h2{font-size:13px;font-weight:600}.small-label{font-size:9px;color:var(--blue);letter-spacing:1px}.preview{background:radial-gradient(ellipse at 50% 40%,#2c3543,#171c24 65%)}.stage{display:grid;place-items:center;padding:28px 30px 23px}.rim{width:min(100%,330px);aspect-ratio:1;border-radius:50%;padding:8px;background:linear-gradient(135deg,#929aa5,#14171c 26%,#87919e 48%,#181c22 66%,#6c7684 90%);box-shadow:0 20px 30px #0006,0 0 0 1px #020407}.glass{height:100%;border-radius:50%;overflow:hidden;background:#000;border:3px solid #080a0d}canvas.main{display:block;width:100%;height:100%;aspect-ratio:1}canvas.thumb{width:46px;height:46px;border-radius:50%;display:block;flex:none}.caption{text-align:center;padding:0 16px 17px}.caption strong{display:block;font-size:16px;font-weight:550}.caption p{font-size:10px;color:var(--muted);margin-top:7px}.tools{display:flex;justify-content:center;gap:6px;margin-top:8px}.tools button{font-size:10px}.specs{border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:16px 10px;font-size:10px;color:var(--muted)}.specs strong{display:block;font-size:12px;font-weight:500;color:#dde5f1;text-align:center;margin-bottom:5px}.stack{display:grid;gap:18px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:17px 18px 20px}.mode{position:relative;display:flex;align-items:center;gap:10px;padding:13px 10px;min-height:83px;border:1px solid #343e4d;border-radius:11px;text-align:left;background:#121820}.mode[aria-pressed=true]{border-color:var(--blue);background:#20324c;box-shadow:inset 0 0 0 1px #76b5ff25}.mode strong{display:block;font-size:11px;line-height:1.4}.mode small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.mode.custom{grid-column:1/-1;justify-content:center;min-height:47px}.settings{padding:0 22px 20px}.setting{padding-top:19px}.setting-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:7px}.setting output{color:var(--blue);font-variant-numeric:tabular-nums}.setting input[type=range]{width:100%;height:28px;accent-color:var(--blue);margin:0;cursor:pointer}.hint{font-size:9px;line-height:1.6;color:var(--muted);margin-top:5px}.media{margin-top:20px;padding:22px}.media h2{font-size:13px;font-weight:600}.media p{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}.media-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.file-label{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}.file-label input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.media-options{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px}.media-options select{background:#111822;color:#e7edf5;border:1px solid #435168;border-radius:7px;padding:8px}.mstripes{display:inline-flex;gap:3px;transform:skew(-20deg);margin-right:9px}.mstripes i{height:13px;width:6px;background:#6dc9ff}.mstripes i:nth-child(2){background:#4852bd}.mstripes i:nth-child(3){background:#e94056}.footer{font-size:9px;color:#9ba8ba;line-height:1.7;padding-top:15px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px}.footer button{font-size:10px;line-height:1.4;padding:12px 10px;min-height:48px;color:#b8c8dd;border:1px solid #435168;border-radius:9px;background:#1a2432}.notice{font-size:10px;line-height:1.7;color:var(--muted);padding-top:15px}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:20;max-width:90vw;background:#283b55;border:1px solid #7094c3;border-radius:12px;padding:13px 17px;font-size:12px;line-height:1.5;box-shadow:0 14px 40px #0006}.toast.error{background:#442c30;border-color:#a3737a}.fullscreen{position:fixed;inset:0;z-index:30;background:#000;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 10px}.fullscreen .rim{width:min(90vw,88dvh);max-width:620px}.fullscreen-exit{position:fixed;top:14px;right:14px;z-index:31;background:#253448e8;border:1px solid #5a7190;border-radius:100px;padding:11px 14px;color:#fff;font-size:11px}.stage.fullscreen .rim{box-shadow:none}.stage.fullscreen .glass{border:0}.fullscreen-note{position:fixed;bottom:18px;text-align:center;left:12px;right:12px;font-size:10px;color:#97a8be;z-index:31;pointer-events:none}
+.speed-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.65fr);gap:6px;margin:12px 0 8px}.speed-option,.speed-custom{min-width:0;min-height:58px;border:1px solid #435168;border-radius:10px;background:#121820;color:#edf2f9}.speed-option{font-size:13px;font-weight:600;padding:8px 2px;font-variant-numeric:tabular-nums}.speed-option[aria-pressed=true],.speed-custom[data-active=true]{background:#20324c;border-color:var(--blue);box-shadow:inset 0 0 0 1px #76b5ff25}.speed-custom{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 4px;cursor:text}.speed-custom>span:first-child{font-size:9px;color:#b7c7dc;white-space:nowrap}.speed-custom-value{display:flex;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--blue)}.speed-custom input{min-width:0;width:4.1em;border:0;border-radius:4px;background:#080e17;color:#edf2f9;padding:4px 2px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}.speed-custom[data-disabled=true]{opacity:.45;cursor:default}.speed-custom:focus-within{outline:2px solid var(--blue);outline-offset:2px}.footer{margin-top:20px}
+@media(max-width:760px){.wrap{padding:0 17px 28px}.header{height:73px}.brand{font-size:11px;gap:9px;letter-spacing:1.5px}.performance-logo{width:50px;height:31px}.pill{font-size:9px;padding:8px}.intro{padding:24px 0 19px}.intro h1{font-size:28px}.intro p{font-size:11px;max-width:330px}.layout{grid-template-columns:1fr;gap:17px}.stage{padding:23px 34px 20px}.rim{max-width:308px}.card-head{padding-top:19px}.modes{padding-top:15px}.mode{min-height:88px;padding:12px}.mode strong{font-size:12px}.stack{gap:17px}.settings{padding-bottom:18px}.media{margin-top:17px;padding:20px}.footer{align-items:center}.notice{font-size:9px}.specs{padding:14px 4px}.stage.fullscreen{padding:0}.stage.fullscreen .rim{max-width:620px}.fullscreen-note{font-size:9px}}
+
+.layout>*{min-width:0}.animation-card{min-width:0}.gallery-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}.gallery-tabs{display:flex;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px;background:#101720}.gallery-tab{background:transparent;color:var(--muted);border-radius:7px;font-size:11px;min-height:38px;padding:8px 11px;white-space:nowrap}.gallery-tab[aria-pressed=true]{color:#edf2f9;background:#293c55}.gallery-tab span{font-size:10px;color:#a9caff;margin-left:4px}.gallery-add{padding:9px 10px;min-height:44px;white-space:nowrap}.modes{display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:18px;padding:16px 18px 12px;scrollbar-width:thin;scrollbar-color:#536c8c #121820;-webkit-overflow-scrolling:touch}.animation-tile{position:relative;flex:0 0 calc((100% - 25px)/2.15);min-width:119px;scroll-snap-align:start}.mode{width:100%;height:100%;min-height:163px;padding:29px 10px 15px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;text-align:center}.mode span{max-width:100%;overflow-wrap:anywhere}.mode strong{font-size:12px;line-height:1.35}.mode small{font-size:10px;line-height:1.4}.mode canvas.thumb{width:56px;height:56px}.favorite-toggle{position:absolute;top:3px;right:3px;display:grid;place-items:center;width:40px;height:40px;background:transparent;border-radius:50%;color:#78889d}.favorite-toggle svg{width:19px;height:19px;fill:transparent;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}.favorite-toggle[aria-pressed=true]{color:#f5ca6d}.favorite-toggle[aria-pressed=true] svg{fill:currentColor}.gallery-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 18px 17px}.gallery-count{font-size:10px;color:var(--muted)}.gallery-arrows{display:flex;gap:7px}.gallery-arrow{display:grid;place-items:center;border:1px solid #435168;border-radius:8px;background:#202c3b;width:37px;height:37px;font-size:18px}.gallery-arrow:disabled{opacity:.25}.gallery-empty{padding:28px 22px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}.gallery-empty button{display:block;margin:14px auto 0}.gallery-loading{font-size:10px;color:var(--muted);padding:0 18px 12px}.footer{padding-top:18px}.media-actions{align-items:center}#mediaName{min-width:0;overflow-wrap:anywhere;flex:1}.media-options label{flex-shrink:0}
+@media(min-width:761px){.animation-tile{flex-basis:calc((100% - 25px)/2.15)}}
+@media(max-width:360px){.gallery-toolbar{padding-inline:12px;gap:5px}.gallery-tab{padding-inline:8px}.gallery-add{padding-inline:7px}.modes{padding-inline:12px;scroll-padding-inline:12px}.gallery-footer{padding-inline:12px}}
+
+
+/* Persistent app identity and synchronized brightness entry. */
+.header{position:sticky;top:0;z-index:10;background:#101318;box-shadow:0 5px 14px #0002}
+html{scroll-padding-top:100px}.brightness-controls{display:flex;align-items:center;gap:12px}.brightness-controls input[type=range]{flex:1;min-width:0;width:auto}.brightness-custom{display:flex;flex:0 0 94px;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:58px;gap:5px;padding:7px 4px;border:1px solid #435168;border-radius:10px;background:#121820;cursor:text}.brightness-custom>span:first-child{font-size:9px;color:#b7c7dc;white-space:nowrap}.brightness-custom-value{display:flex;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--blue)}.brightness-custom input{min-width:0;width:3.2em;border:0;border-radius:4px;background:#080e17;color:#edf2f9;padding:4px 2px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}.brightness-custom:focus-within{outline:2px solid var(--blue);outline-offset:2px}.brightness-custom input[aria-invalid=true]{outline:2px solid #e2979d;outline-offset:0}.personal-tools{padding:0 18px 14px;font-size:11px;color:var(--muted)}.personal-tools>span{display:block;overflow-wrap:anywhere;margin-bottom:7px}.personal-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.personal-actions label{display:flex;align-items:center;gap:7px}.personal-actions select{max-width:150px;background:#111822;color:#e7edf5;border:1px solid #435168;border-radius:7px;padding:8px}.personal-actions button{font-size:10px}.gallery-media-status{padding:0 18px 14px;font-size:9px;line-height:1.6;color:var(--muted)}
+
+</style></head><body><div class="wrap">
+<header class="header"><div class="brand"><svg class="performance-logo" viewBox="0 0 132 74" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="M Performance" focusable="false"><path fill="#6dc9ff" d="M19 8H32L17 51H4Z"/><path fill="#4852bd" d="M36 8H49L34 51H21Z"/><path fill="#e94056" d="M53 8H66L51 51H38Z"/><path fill="#edf2f9" d="M56 51L71 8H84L89 31L108 8H124L109 51H97L106 24L86 51H78L74 25L65 51Z"/><text x="6" y="68" fill="#edf2f9" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.25">PERFORMANCE</text></svg><span>AB STUDIO</span></div><span class="pill" id="connectionBadge" data-connected="false" role="status" aria-live="polite" aria-label="Shadow déconnecté"><span class="connection-dot" aria-hidden="true"></span><span id="connectionText">DÉCONNECTÉ</span></span></header>
+<main><div class="intro"><small>VOTRE CONFIGURATION PERSONNELLE</small><h1>Votre emblème. Votre style.</h1><p>Choisissez votre animation, sa luminosité et son rythme.</p></div>
+<div class="layout"><section class="card preview"><div class="card-head"><h2>Votre emblème en direct</h2><span class="small-label">APERÇU 480 PX</span></div><div class="stage" id="stage"><div class="rim"><div class="glass"><canvas class="main" id="screen" width="480" height="480" role="img" aria-label="Aperçu rond de l’emblème"></canvas></div></div></div><div class="caption"><strong id="modeName">BMW Classique</strong><div class="tools"><button class="plain" id="pauseButton" aria-pressed="false">Pause</button><button class="plain" id="fullscreenButton">Plein écran</button><button class="plain" id="captureButton">Photo PNG</button></div></div><div class="specs"><span><strong>480 × 480</strong>Pixels</span><span><strong id="configState">Hors connexion</strong>Votre configuration</span></div></section>
+<div class="stack"><section class="card animation-card"><div class="card-head"><h2>Choisir votre animation</h2><span class="small-label">01 — VISUEL</span></div>
+<div class="gallery-toolbar"><div class="gallery-tabs" role="group" aria-label="Filtrer les animations"><button type="button" class="gallery-tab" id="favoritesTab" aria-pressed="true" aria-controls="animationGallery">Favoris <span id="favoritesCount">4</span></button><button type="button" class="gallery-tab" id="allTab" aria-pressed="false" aria-controls="animationGallery">Toutes <span id="allCount">4</span></button></div><button type="button" class="secondary gallery-add" id="addVisual">＋ Ajouter</button></div>
+<div class="modes" id="animationGallery" role="group" tabindex="0" aria-label="Animations favorites"></div>
+<div class="gallery-empty" id="galleryEmpty" hidden><p>Vos favoris apparaîtront ici.</p><button class="secondary" id="showAll" type="button">Choisir mes favoris</button></div>
+<div class="gallery-footer" id="galleryFooter"><span class="gallery-count" id="galleryCount" role="status" aria-live="polite">4 favoris</span><div class="gallery-arrows"><button type="button" class="gallery-arrow" id="galleryPrev" aria-label="Animations précédentes" aria-controls="animationGallery" disabled>‹</button><button type="button" class="gallery-arrow" id="galleryNext" aria-label="Animations suivantes" aria-controls="animationGallery">›</button></div></div>
+<input id="mediaInput" type="file" multiple accept="image/png,image/jpeg,image/webp" aria-label="Ajouter des images PNG, JPEG ou WebP" hidden>
+<div class="personal-tools" id="mediaOptions" hidden><span id="mediaName">Mon image</span><div class="personal-actions"><label>Cadrage <select id="fit"><option value="contain">Image entière</option><option value="cover">Remplir le rond</option></select></label><button class="plain" id="removeMedia" type="button" hidden>Retirer cette image</button></div></div>
+<p class="gallery-media-status" id="mediaStatus" role="status" hidden></p>
+<p class="gallery-loading" id="galleryLoading" role="status" hidden>Chargement de vos images…</p></section>
+<section class="card"><div class="card-head"><h2>Affiner le rendu</h2><span class="small-label">02 — RÉGLAGES</span></div><div class="settings"><div class="setting"><div class="setting-top"><label for="brightness">Luminosité de l’aperçu</label><output id="brightnessValue" for="brightness customBrightness">70 %</output></div><div class="brightness-controls"><input id="brightness" type="range" min="0" max="100" value="70" step="1"><label class="brightness-custom"><span>Personnalisée</span><span class="brightness-custom-value"><input id="customBrightness" type="text" inputmode="numeric" enterkeyhint="done" value="70" maxlength="3" autocomplete="off" spellcheck="false" aria-label="Luminosité personnalisée de 0 à 100 %" aria-invalid="false"><span aria-hidden="true">%</span></span></label></div></div><div class="setting"><div class="setting-top"><span id="speedLabel">Vitesse de l’animation</span><output id="speedValue" aria-live="polite">1 ×</output></div><div class="speed-options" role="group" aria-labelledby="speedLabel"><button class="speed-option" data-speed="0.5" aria-pressed="false" type="button">0,5×</button><button class="speed-option" data-speed="1" aria-pressed="true" type="button">1×</button><button class="speed-option" data-speed="2" aria-pressed="false" type="button">2×</button><label class="speed-custom" id="customSpeedBox" data-active="false"><span>Personnalisée</span><span class="speed-custom-value"><input id="customSpeed" type="text" inputmode="decimal" enterkeyhint="done" value="1,5" maxlength="5" autocomplete="off" spellcheck="false" aria-label="Vitesse personnalisée" aria-describedby="speedHint"><span aria-hidden="true">×</span></span></label></div><p class="hint" id="speedHint">Personnalisée : de 0,1 à 10 ×, par exemple 1,25.</p></div></div></section></div></div>
+<section class="card media"><div class="setting-top"><h2>Votre écran</h2><span class="small-label" id="deviceBadge">NON CONNECTÉ</span></div><p id="deviceStatus" role="status">Votre configuration est conservée dans l’application. Connectez votre Shadow pour afficher vos visuels.</p><div class="media-actions"><button class="secondary" id="bleConnect">Connexion Bluetooth</button><button class="secondary" id="wifiConnect" style="display:none">Connexion Wi-Fi</button><button class="plain" id="disconnect" hidden>Déconnecter</button></div></section>
+</main><footer class="footer"><span><span class="mstripes" aria-hidden="true"><i></i><i></i><i></i></span>AB STUDIO / Version 1.0</span></footer></div>
+<button id="exitFullscreen" class="fullscreen-exit" hidden>Fermer l’aperçu ✕</button><div class="fullscreen-note" id="fullscreenNote" hidden>AB Studio · aperçu local 480 × 480</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="./bridge.js"></script>
+<script src="./renderers.js"></script>
+<script id="studioApp">
+(()=>{'use strict';
+const $=id=>document.getElementById(id),KEY='e87.android.studio.v1';
+const builtins={
+ bmw:{name:'BMW Classique',description:'Un logo fixe et intemporel.',short:'Logo fixe'},
+ m:{name:'M Performance',description:'Les couleurs M en mouvement.',short:'Signature lumineuse'},
+ radar:{name:'Radar',description:'Un balayage à votre rythme.',short:'Balayage circulaire'},
+ eyes:{name:'Regard',description:'Une expression qui vous ressemble.',short:'Yeux animés'}
+};
+const modes=Object.assign(Object.create(null),builtins),records=new Map();
+const presetSpeeds=[.5,1,2],defaults={mode:'bmw',brightness:70,speed:1,speedChoice:'preset',customSpeed:1.5,fit:'contain',favorites:Object.keys(builtins)};
+let settings={...defaults,favorites:[...defaults.favorites]},galleryView='favorites';
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,animTime=1.4,lastTime=0,lastDraw=0,toastTimer,mediaBusy=true,selectionChanged=false;
+let transport=null,hardwareState=null,deviceBusy=false,nativeSerial=0,connectionEpoch=0;
+function isPersonal(id){return typeof id==='string'&&id.startsWith('custom:');}
+function validModeId(id){return Object.prototype.hasOwnProperty.call(builtins,id)||id==='custom:legacy'||/^custom:[a-z0-9-]{8,64}$/.test(id);}
+
+const nativePending=new Map();
+function nativeRequest(method,body={},timeout=12000){return new Promise((resolve,reject)=>{if(!window.AndroidBridge){reject(new Error('Cette fonction nécessite l’application Android installée.'));return;}const id=String(++nativeSerial);const timer=setTimeout(()=>{nativePending.delete(id);reject(new Error('Opération non confirmée. Vérifiez la connexion avant de réessayer.'));},timeout);nativePending.set(id,{resolve,reject,timer});AndroidBridge.request(JSON.stringify({id,method,body}));});}
+window.nativeReply=(id,response)=>{const p=nativePending.get(id);if(!p)return;nativePending.delete(id);clearTimeout(p.timer);if(response.ok)p.resolve(response.value);else p.reject(new Error(response.error||'Opération refusée.'));};
+window.nativeEvent=(type,value)=>{if(type==='disconnected'&&transport==='ble'){connectionEpoch++;transport=null;hardwareState=null;deviceUI();notify(value.message||'Bluetooth déconnecté.');}if(type==='bleState'&&transport==='ble'){try{hardwareState=validHardware(value);deviceUI();adoptDevice();}catch(e){connectionEpoch++;transport=null;hardwareState=null;deviceUI();nativeRequest('disconnect').catch(()=>{});notify(e.message,true);}}};
+function validHardware(s){if(s?.protocol!==1||s.display?.width!==480||s.display?.height!==480||s.display?.ready===false||!['bmw','m','radar','eyes'].includes(s.state?.mode)||!Number.isInteger(s.state.brightness)||s.state.brightness<0||s.state.brightness>100||!Number.isSafeInteger(s.state.revision)||s.state.revision<0)throw new Error('Firmware E87Emblem compatible / LCD 480 × 480 non détecté.');return s;}
+function deviceUI(){
+ const connected=!!transport&&!!hardwareState;$('configState').textContent=connected?'En ligne':'Hors connexion';
+ $('connectionText').textContent=connected?'CONNECTÉ':'DÉCONNECTÉ';
+ $('connectionBadge').setAttribute('data-connected',String(connected));
+ $('connectionBadge').setAttribute('aria-label',connected?'Shadow connecté en '+(transport==='ble'?'Bluetooth':'Wi-Fi'):'Shadow déconnecté');
+ $('deviceBadge').textContent=connected?'CONNECTÉ · '+transport.toUpperCase():'NON CONNECTÉ';
+ $('bleConnect').disabled=deviceBusy;$('wifiConnect').disabled=deviceBusy;
+ $('disconnect').hidden=!connected;$('disconnect').disabled=deviceBusy;
+ $('deviceStatus').textContent=connected?'Shadow : '+modes[hardwareState.state.mode].name+' · '+hardwareState.state.brightness+' % · révision '+hardwareState.state.revision:'Votre configuration est conservée dans l’application. Connectez votre Shadow pour afficher vos visuels.';
+}
+async function connectDevice(kind){if(deviceBusy)return;deviceBusy=true;connectionEpoch++;transport=null;hardwareState=null;deviceUI();try{await nativeRequest('disconnect');const response=await nativeRequest(kind==='ble'?'bleConnect':'wifiStatus',{},kind==='ble'?100000:12000);hardwareState=validHardware(response);transport=kind;notify('Écran connecté en '+kind.toUpperCase()+'. Vos réglages locaux sont conservés.');adoptDevice(true);}catch(e){transport=null;hardwareState=null;if(kind==='ble')await nativeRequest('disconnect').catch(()=>{});notify(kind==='wifi'?'Votre connexion n’a pas pu être établie.':e.message,true);}finally{deviceBusy=false;deviceUI();}}
+
+/* Synchronisation avec l'écran (ajout : la 1.0 ne faisait que lire l'état). */
+let syncTimer=null,syncing=false,syncAgain=false,seenRevision=-1;
+function deviceTarget(){return Object.prototype.hasOwnProperty.call(builtins,settings.mode)?settings.mode:null;}
+function scheduleDeviceSync(delay=250){if(!transport||!hardwareState)return;clearTimeout(syncTimer);syncTimer=setTimeout(syncDevice,delay);}
+/* Reprend l'état de l'écran dans l'application (sans le renvoyer). */
+function adoptDevice(force=false){
+ if(!hardwareState)return;
+ const st=hardwareState.state;
+ if(!force&&(st.revision===seenRevision||syncing||syncTimer))return;
+ seenRevision=st.revision;
+ const patch={};
+ if(modes[st.mode]&&st.mode!==settings.mode)patch.mode=st.mode;
+ if(Number.isInteger(st.brightness)&&st.brightness!==settings.brightness)patch.brightness=st.brightness;
+ const sp=Number(st.speed);
+ if(st.speed!==undefined&&validSpeed(sp)&&sp!==settings.speed){patch.speed=sp;patch.speedChoice=presetSpeeds.includes(sp)?'preset':'custom';if(patch.speedChoice==='custom')patch.customSpeed=sp;}
+ if(Number.isFinite(st.phaseMs)){const ph=st.phaseMs/1000;if(patch.mode||Math.abs(ph-animTime)>.3)animTime=ph;}
+ if(Object.keys(patch).length){settings={...settings,...patch};save();ui();}
+}
+async function syncDevice(){
+ syncTimer=null;
+ if(!transport||!hardwareState||deviceBusy)return;
+ if(syncing){syncAgain=true;return;}
+ const mode=deviceTarget();if(!mode)return;
+ const st=hardwareState.state;
+ if(st.mode===mode&&st.brightness===settings.brightness&&Number(st.speed)===settings.speed)return;
+ syncing=true;const epoch=connectionEpoch,kind=transport;
+ /* vitesse : Wi-Fi au 1/100, Bluetooth au 1/10 (octet 5 de la commande) */
+ const body={mode,brightness:settings.brightness,speed:settings.speed,expectedRevision:st.revision};
+ try{
+  let res;
+  try{res=await nativeRequest(kind==='ble'?'bleWrite':'wifiWrite',body);}
+  catch(e){ /* révision changée entre-temps : relecture puis nouvel essai */
+   if(epoch!==connectionEpoch)return;
+   const fresh=validHardware(await nativeRequest(kind==='ble'?'bleState':'wifiStatus'));
+   body.expectedRevision=fresh.state.revision;
+   res=await nativeRequest(kind==='ble'?'bleWrite':'wifiWrite',body);
+  }
+  if(epoch===connectionEpoch&&transport===kind){hardwareState=validHardware(res);seenRevision=hardwareState.state.revision;deviceUI();}
+ }catch(e){if(epoch===connectionEpoch)notify(e.message,true);}
+ finally{syncing=false;if(syncAgain){syncAgain=false;scheduleDeviceSync(0);}}
+}
+const screen=$('screen'),ctx=screen.getContext('2d',{alpha:false});
+function validSpeed(value){return typeof value==='number'&&Number.isFinite(value)&&value>=.1&&value<=10&&Math.abs(value*100-Math.round(value*100))<1e-8;}
+function formatSpeed(value){return value.toLocaleString('fr-FR',{useGrouping:false,maximumFractionDigits:2});}
+try{
+ const s=JSON.parse(localStorage.getItem(KEY));
+ if(s&&typeof s==='object'){
+  if(s.mode==='custom')settings.mode='custom:legacy';else if(validModeId(s.mode))settings.mode=s.mode;
+  if(Number.isInteger(s.brightness)&&s.brightness>=0&&s.brightness<=100)settings.brightness=s.brightness;
+  if(validSpeed(s.speed)){
+   settings.speed=s.speed;settings.speedChoice=s.speedChoice==='custom'||!presetSpeeds.includes(s.speed)?'custom':'preset';
+  }
+  settings.customSpeed=settings.speedChoice==='custom'?settings.speed:validSpeed(s.customSpeed)?s.customSpeed:defaults.customSpeed;
+  if(['contain','cover'].includes(s.fit))settings.fit=s.fit;
+  if(Array.isArray(s.favorites))settings.favorites=[...new Set(s.favorites.filter(id=>typeof id==='string'&&validModeId(id)))];
+ }
+}catch(_){}
+const requestedMode=settings.mode;
+function homeMode(preferred){return modes[preferred]&&settings.favorites.includes(preferred)?preferred:settings.favorites.find(id=>modes[id])||'bmw';}
+settings.mode=homeMode(requestedMode);
+function notify(text,error=false){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').classList.toggle('error',error);$('toast').hidden=false;toastTimer=setTimeout(()=>{$('toast').hidden=true;},4500);}
+let storageWarningShown=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(settings));}catch(_){if(!storageWarningShown){notify('Le stockage du téléphone est indisponible. Vos choix resteront actifs pour cette session.',true);storageWarningShown=true;}}}
+function ui(){
+ const current=modes[settings.mode];
+ $('modeName').textContent=current.name;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===settings.mode)));
+ $('brightness').value=settings.brightness;$('brightnessValue').textContent=settings.brightness+' %';
+ if(document.activeElement!==$('customBrightness'))$('customBrightness').value=String(settings.brightness);
+ $('speedValue').textContent=formatSpeed(settings.speed)+' ×';
+ const fixed=settings.mode==='bmw'||isPersonal(settings.mode);
+ document.querySelectorAll('[data-speed]').forEach(b=>{b.disabled=fixed;b.setAttribute('aria-pressed',String(settings.speedChoice==='preset'&&Number(b.dataset.speed)===settings.speed));});
+ $('customSpeed').disabled=fixed;$('customSpeedBox').setAttribute('data-active',String(settings.speedChoice==='custom'));$('customSpeedBox').setAttribute('data-disabled',String(fixed));
+ if(document.activeElement!==$('customSpeed'))$('customSpeed').value=formatSpeed(settings.customSpeed);
+ $('speedHint').textContent=fixed?'Ce visuel reste fixe. Choisissez une animation pour régler sa vitesse.':'Personnalisée : de 0,1 à 10 ×, par exemple 1,25.';
+ $('fit').value=settings.fit;
+ $('pauseButton').textContent=paused?'Animer':'Pause';$('pauseButton').setAttribute('aria-pressed',String(paused));
+ const personal=records.get(settings.mode);
+ $('removeMedia').hidden=!personal;$('removeMedia').disabled=mediaBusy;
+ $('mediaOptions').hidden=!personal;$('mediaStatus').hidden=!personal;$('mediaInput').disabled=mediaBusy;$('addVisual').disabled=mediaBusy;
+ if(personal)$('mediaName').textContent=personal.name;
+ screen.setAttribute('aria-label',current.name+', luminosité '+settings.brightness+' pour cent');deviceUI();draw();
+}
+function change(patch){
+ if(patch.mode&&!modes[patch.mode])return;
+ if(patch.mode){selectionChanged=true;if(patch.mode!==settings.mode)animTime=1.4;}
+ settings={...settings,...patch};save();ui();if('mode' in patch||'brightness' in patch||'speed' in patch)scheduleDeviceSync();
+}
+function drawPersonal(context,size,record,brightness=100,fit='contain'){
+ const image=record.image;
+ context.save();context.setTransform(1,0,0,1,0,0);context.fillStyle='#000';context.fillRect(0,0,size,size);
+ context.beginPath();context.arc(size/2,size/2,size/2,0,Math.PI*2);context.clip();
+ const scale=fit==='cover'?Math.max(size/image.naturalWidth,size/image.naturalHeight):Math.min(size/image.naturalWidth,size/image.naturalHeight),w=image.naturalWidth*scale,h=image.naturalHeight*scale;
+ context.drawImage(image,(size-w)/2,(size-h)/2,w,h);
+ if(brightness<100){context.fillStyle='rgba(0,0,0,'+(1-brightness/100)+')';context.fillRect(0,0,size,size);}
+ context.restore();
+}
+function draw(){
+ if(!ctx)return;
+ const record=records.get(settings.mode);
+ if(record){drawPersonal(ctx,480,record,settings.brightness,settings.fit);return;}
+ window.EmblemRenderer.draw(ctx,480,settings.mode,animTime,settings.brightness);
+}
+function tick(time){const delta=lastTime?Math.min(.12,(time-lastTime)/1000):0;lastTime=time;if(!paused&&!document.hidden)animTime+=delta*settings.speed;if(!document.hidden&&time-lastDraw>=1000/30){if(settings.mode!=='bmw'&&!isPersonal(settings.mode)&&!paused)draw();lastDraw=time;}requestAnimationFrame(tick);}
+
+const gallery=$('animationGallery');
+function updateGalleryArrows(){
+ const max=gallery.scrollWidth-gallery.clientWidth;
+ $('galleryPrev').disabled=gallery.scrollLeft<=2||max<=2;
+ $('galleryNext').disabled=gallery.scrollLeft>=max-2||max<=2;
+}
+function renderGallery(reset=false){
+ const previousScroll=gallery.scrollLeft;
+ const available=Object.keys(modes),favorites=available.filter(id=>settings.favorites.includes(id));
+ const visible=galleryView==='favorites'?favorites:available;
+ $('favoritesTab').setAttribute('aria-pressed',String(galleryView==='favorites'));
+ $('allTab').setAttribute('aria-pressed',String(galleryView==='all'));
+ $('favoritesCount').textContent=favorites.length;$('allCount').textContent=available.length;
+ gallery.setAttribute('aria-label',galleryView==='favorites'?'Animations favorites':'Toutes les animations');
+ gallery.replaceChildren();
+ for(const id of visible){
+  const info=modes[id],favorite=settings.favorites.includes(id);
+  const tile=document.createElement('div');tile.className='animation-tile';tile.dataset.animation=id;
+  const select=document.createElement('button');select.type='button';select.className='mode';select.dataset.mode=id;
+  select.setAttribute('aria-pressed',String(settings.mode===id));
+  const canvas=document.createElement('canvas');canvas.className='thumb';canvas.width=120;canvas.height=120;canvas.setAttribute('aria-hidden','true');
+  const context=canvas.getContext('2d',{alpha:false});
+  if(context){if(records.has(id))drawPersonal(context,120,records.get(id));else window.EmblemRenderer.draw(context,120,id,1.4);}
+  const text=document.createElement('span'),name=document.createElement('strong');
+  name.textContent=info.name;text.append(name);select.append(canvas,text);
+  const star=document.createElement('button');star.type='button';star.className='favorite-toggle';star.dataset.favorite=id;
+  star.setAttribute('aria-pressed',String(favorite));star.setAttribute('aria-label',(favorite?'Retirer des favoris : ':'Ajouter aux favoris : ')+info.name);
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+  const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','m12 3 2.8 5.7 6.3.9-4.55 4.4 1.07 6.25L12 17.3l-5.62 2.95 1.07-6.25L2.9 9.6l6.3-.9Z');svg.append(path);star.append(svg);
+  tile.append(select,star);gallery.append(tile);
+ }
+ $('galleryEmpty').hidden=visible.length>0;gallery.hidden=visible.length===0;$('galleryFooter').hidden=visible.length===0;
+ $('galleryCount').textContent=galleryView==='favorites'?favorites.length+' favori'+(favorites.length>1?'s':''):available.length+' visuel'+(available.length>1?'s':'');
+ gallery.scrollLeft=reset?0:previousScroll;
+ requestAnimationFrame(updateGalleryArrows);
+}
+function setGalleryView(view){galleryView=view;renderGallery(true);}
+function scrollGallery(direction){gallery.scrollBy({left:direction*Math.max(130,gallery.clientWidth*.8),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+function revealMode(id){
+ const tile=[...gallery.children].find(tile=>tile.dataset.animation===id);
+ if(!tile)return;
+ const tileRect=tile.getBoundingClientRect(),rect=gallery.getBoundingClientRect();
+ if(tileRect.left<rect.left+12||tileRect.right>rect.right-12)gallery.scrollTo({left:gallery.scrollLeft+tileRect.left-rect.left-18});
+}
+gallery.addEventListener('click',e=>{
+ const star=e.target.closest('[data-favorite]');
+ if(star&&gallery.contains(star)){
+  const id=star.dataset.favorite,wasFavorite=settings.favorites.includes(id),position=[...gallery.children].indexOf(star.parentElement);
+  settings.favorites=wasFavorite?settings.favorites.filter(item=>item!==id):[...settings.favorites,id];save();renderGallery();
+  const replacement=[...gallery.querySelectorAll('[data-favorite]')].find(button=>button.dataset.favorite===id)||gallery.querySelectorAll('[data-favorite]')[Math.max(0,position-1)]||$('showAll');
+  replacement.focus({preventScroll:true});
+  notify(modes[id].name+(wasFavorite?' retiré des favoris.':' ajouté aux favoris.'));return;
+ }
+ const select=e.target.closest('[data-mode]');if(select&&gallery.contains(select))change({mode:select.dataset.mode});
+});
+$('favoritesTab').addEventListener('click',()=>setGalleryView('favorites'));
+$('allTab').addEventListener('click',()=>setGalleryView('all'));
+$('showAll').addEventListener('click',()=>{setGalleryView('all');$('allTab').focus();});
+$('galleryPrev').addEventListener('click',()=>scrollGallery(-1));$('galleryNext').addEventListener('click',()=>scrollGallery(1));
+gallery.addEventListener('scroll',updateGalleryArrows,{passive:true});
+gallery.addEventListener('keydown',e=>{if(e.target!==gallery)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();scrollGallery(e.key==='ArrowRight'?1:-1);}});
+if(window.ResizeObserver)new ResizeObserver(updateGalleryArrows).observe(gallery);else window.addEventListener('resize',updateGalleryArrows);
+
+function download(blob,name){if(window.AndroidBridge){const reader=new FileReader();reader.onload=()=>AndroidBridge.exportFile(String(reader.result).split(',')[1],name,blob.type||'application/octet-stream');reader.onerror=()=>notify('Export impossible.',true);reader.readAsDataURL(blob);return;}notify('L’enregistrement nécessite l’application Android installée.',true);}
+function database(){return new Promise((resolve,reject)=>{
+ if(!window.indexedDB){reject(new Error('Stockage des images indisponible.'));return;}
+ const request=indexedDB.open('e87-studio-media',2);
+ request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains('images'))db.createObjectStore('images');if(!db.objectStoreNames.contains('library'))db.createObjectStore('library',{keyPath:'id'});};
+ request.onerror=()=>reject(request.error);request.onblocked=()=>reject(new Error('Fermez les autres fenêtres AB Studio pour charger vos images.'));
+ request.onsuccess=()=>{request.result.onversionchange=()=>request.result.close();resolve(request.result);};
+});}
+async function storedImages(){
+ const db=await database();
+ try{return await new Promise((resolve,reject)=>{
+  const tx=db.transaction(['images','library'],'readwrite'),library=tx.objectStore('library'),images=tx.objectStore('images');
+  let rows,legacy,gotLegacy=false;
+  function migrate(){if(!rows||!gotLegacy)return;if(legacy instanceof Blob){if(!rows.some(row=>row.id==='custom:legacy')){const row={id:'custom:legacy',name:legacy.name||'Mon image',file:legacy,createdAt:0};library.put(row);rows.push(row);}images.delete('selected');}}
+  const all=library.getAll();all.onsuccess=()=>{rows=all.result;migrate();};
+  const old=images.get('selected');old.onsuccess=()=>{legacy=old.result;gotLegacy=true;migrate();};
+  tx.oncomplete=()=>resolve(rows||[]);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Chargement annulé.'));
+ });}finally{db.close();}
+}
+async function writeImage(record,remove=false){
+ const db=await database();
+ try{await new Promise((resolve,reject)=>{
+  const tx=db.transaction('library','readwrite'),store=tx.objectStore('library');
+  if(remove)store.delete(record.id);else store.put({id:record.id,name:record.name,file:record.file,createdAt:record.createdAt});
+  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Écriture annulée.'));
+ });}finally{db.close();}
+}
+async function decodeRecord(row){
+ if(!(row.file instanceof Blob)||!row.file.size||row.file.size>10*1024*1024||!validModeId(row.id)||!isPersonal(row.id))throw new Error('Image invalide.');
+ const url=URL.createObjectURL(row.file),image=new Image();
+ try{
+  await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('Cette image ne peut pas être lue.'));image.src=url;});
+  if(!image.naturalWidth||!image.naturalHeight)throw new Error('Image vide.');
+  return {...row,name:String(row.name||row.file.name||'Mon image').slice(0,70),image,url,saved:true};
+ }catch(e){URL.revokeObjectURL(url);throw e;}
+}
+function registerRecord(record){records.set(record.id,record);modes[record.id]={name:record.name,description:'Votre image dans un cadran circulaire.',short:'Image personnelle'};}
+async function importImages(files){
+ if(mediaBusy||!files.length)return;
+ mediaBusy=true;ui();let added=0,failed=0,unsaved=0,lastId;
+ try{
+  for(const file of files){
+   if(!['image/png','image/jpeg','image/webp'].includes(file.type)||!file.size||file.size>10*1024*1024){failed++;continue;}
+   try{
+    const id='custom:'+(window.crypto?.randomUUID?crypto.randomUUID():Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+    const record=await decodeRecord({id,name:file.name,file,createdAt:Date.now()});
+    try{await writeImage(record);}catch(_){record.saved=false;unsaved++;}
+    registerRecord(record);added++;lastId=id;
+   }catch(_){failed++;}
+  }
+  if(added){
+   galleryView='all';renderGallery(true);change({mode:lastId});requestAnimationFrame(()=>revealMode(lastId));
+   $('mediaStatus').textContent=unsaved?'Certaines images restent disponibles pour cette session uniquement.':'✓ '+added+' image'+(added>1?'s conservées':' conservée')+' sur ce téléphone.';
+   notify(added+' image'+(added>1?'s ajoutées':' ajoutée')+'. Touchez l’étoile pour les afficher dans vos favoris.'+(failed?' '+failed+' fichier'+(failed>1?'s refusés.':' refusé.'):'')+(unsaved?' Sauvegarde incomplète.':''),!!unsaved);
+  }else notify('Choisissez des images PNG, JPEG ou WebP de 10 Mo maximum chacune.',true);
+ }finally{mediaBusy=false;$('mediaInput').value='';ui();}
+}
+$('mediaInput').addEventListener('change',e=>importImages([...e.target.files]));
+$('addVisual').addEventListener('click',()=>$('mediaInput').click());
+$('removeMedia').textContent='Retirer cette image';
+$('removeMedia').addEventListener('click',async()=>{
+ const record=records.get(settings.mode);if(mediaBusy||!record)return;
+ mediaBusy=true;ui();
+ try{
+  if(record.saved)await writeImage(record,true);
+  records.delete(record.id);delete modes[record.id];URL.revokeObjectURL(record.url);
+  settings.favorites=settings.favorites.filter(id=>id!==record.id);
+  change({mode:homeMode(null)});renderGallery();$('mediaStatus').textContent='Image retirée.';
+ }catch(_){notify('L’image n’a pas pu être retirée du téléphone.',true);}finally{mediaBusy=false;ui();}
+});
+async function restoreImages(){
+ $('galleryLoading').hidden=false;
+ try{
+  const rows=await storedImages();let failed=0;
+  for(const row of rows.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))){try{registerRecord(await decodeRecord(row));}catch(_){failed++;}}
+  if(!selectionChanged)settings.mode=homeMode(requestedMode);
+  if(records.size)$('mediaStatus').textContent='✓ '+records.size+' image'+(records.size>1?'s retrouvées':' retrouvée')+' sur ce téléphone.';
+  if(failed)$('mediaStatus').textContent='Certaines images enregistrées ne peuvent pas être lues.';
+ }catch(_){$('mediaStatus').textContent='Le stockage des images est indisponible. L’import reste possible pour cette session.';}
+ finally{mediaBusy=false;$('galleryLoading').hidden=true;renderGallery();ui();}
+}
+
+document.querySelectorAll('[data-speed]').forEach(b=>b.addEventListener('click',()=>change({speed:Number(b.dataset.speed),speedChoice:'preset'})));
+function readCustomSpeed(){const text=$('customSpeed').value.trim();if(!/^(?:\d+(?:[.,]\d{0,2})?|[.,]\d{1,2})$/.test(text))return null;const value=Number(text.replace(',','.'));return validSpeed(value)?value:null;}
+function applyCustomSpeed(){const value=readCustomSpeed();if(value!==null)change({speed:value,customSpeed:value,speedChoice:'custom'});return value!==null;}
+$('customSpeed').addEventListener('focus',applyCustomSpeed);
+$('customSpeed').addEventListener('input',applyCustomSpeed);
+$('customSpeed').addEventListener('blur',()=>{if(!applyCustomSpeed())notify('Saisissez une vitesse de 0,1 à 10 ×, avec deux décimales maximum.',true);$('customSpeed').value=formatSpeed(settings.customSpeed);});
+$('customSpeed').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('customSpeed').blur();}});
+function readCustomBrightness(){
+ const text=$('customBrightness').value.trim();
+ if(!/^\d{1,3}$/.test(text))return null;
+ const value=Number(text);return Number.isInteger(value)&&value>=0&&value<=100?value:null;
+}
+function applyCustomBrightness(){
+ const value=readCustomBrightness();
+ $('customBrightness').setAttribute('aria-invalid',String(value===null&&$('customBrightness').value.trim()!==''));
+ if(value!==null)change({brightness:value});return value!==null;
+}
+$('customBrightness').addEventListener('input',applyCustomBrightness);
+$('customBrightness').addEventListener('blur',()=>{
+ if(!applyCustomBrightness())notify('Saisissez un pourcentage entier de 0 à 100 %.',true);
+ $('customBrightness').value=String(settings.brightness);$('customBrightness').setAttribute('aria-invalid','false');
+});
+$('customBrightness').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('customBrightness').blur();}});
+$('brightness').addEventListener('input',e=>change({brightness:Number(e.target.value)}));$('fit').addEventListener('change',e=>change({fit:e.target.value}));
+$('pauseButton').addEventListener('click',()=>{paused=!paused;ui();});
+function fullScreen(open){$('stage').classList.toggle('fullscreen',open);$('exitFullscreen').hidden=!open;$('fullscreenNote').hidden=!open;document.body.style.overflow=open?'hidden':'';}
+$('fullscreenButton').addEventListener('click',()=>fullScreen(true));$('exitFullscreen').addEventListener('click',()=>fullScreen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')fullScreen(false);});
+$('captureButton').addEventListener('click',()=>{draw();screen.toBlob(blob=>{if(blob)download(blob,'ab-studio-'+settings.mode.replace(/[^a-z0-9-]/gi,'-')+'-480.png');else notify('Capture indisponible.',true);},'image/png');});
+
+$('bleConnect').addEventListener('click',()=>connectDevice('ble'));$('wifiConnect').addEventListener('click',()=>connectDevice('wifi'));
+$('disconnect').addEventListener('click',async()=>{if(deviceBusy)return;deviceBusy=true;connectionEpoch++;transport=null;hardwareState=null;deviceUI();try{await nativeRequest('disconnect');}catch(_){}finally{deviceBusy=false;deviceUI();}});
+
+renderGallery(true);ui();requestAnimationFrame(tick);restoreImages();
+
+async function pollWifi(){if(transport!=='wifi'||deviceBusy||document.hidden)return;const epoch=connectionEpoch;try{const fresh=validHardware(await nativeRequest('wifiStatus'));if(epoch!==connectionEpoch||transport!=='wifi')return;hardwareState=fresh;deviceUI();adoptDevice();}catch(_){if(epoch!==connectionEpoch||transport!=='wifi')return;connectionEpoch++;transport=null;hardwareState=null;deviceUI();notify('Votre connexion n’a pas pu être établie.');}}
+setInterval(pollWifi,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollWifi();});
+
+})();
+</script>
+</body></html>
