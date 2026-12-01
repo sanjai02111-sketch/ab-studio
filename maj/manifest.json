@@ -1,0 +1,13 @@
+{
+  "version": "0.3.0",
+  "firmware": {
+    "url": "https://sanjai02111-sketch.github.io/ab-studio/maj/0.3.0/firmware.bin",
+    "size": 1459264,
+    "sha256": "4da63141f5fd02f0d287da765b567b8d796bafbad2ec8a545afc4fdb2eb51826"
+  },
+  "filesystem": {
+    "url": "https://sanjai02111-sketch.github.io/ab-studio/maj/0.3.0/littlefs.bin",
+    "size": 1048576,
+    "sha256": "d912e1cf82150b8876d274bd18738d96cd30d897e77d024dcb75fa799c177de5"
+  }
+}
