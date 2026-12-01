@@ -114,7 +114,11 @@ progress{display:block;width:100%;height:6px;margin-top:12px;accent-color:var(--
   /* Téléchargement des mises à jour par l'appli (la page n'a pas accès à Internet). */
   window.E87Download = async url => unb64(await call('download', { url })).buffer;
   /* Nouvelle page de l'appli (manifest.app) : vérifiée puis affichée au prochain lancement. */
-  window.E87App = { installPage: app => call('page', { app }) };
+  window.E87App = {
+    installPage: app => call('page', { app }),
+    /* Vraie fenêtre Android (au lieu de « La page … indique ») ; résout true/false. */
+    confirm: (title, text, yes, no) => call('confirm', { title, text, yes, no })
+  };
 })();
 
 </script>
@@ -492,12 +496,14 @@ async function offerUpdate(manual){if(!device||deviceBusy)return;if(!manual&&off
    $('srvVersion').textContent=m.version||'—';if(device.update)device.update.available=m.version;
    if(m.firmware&&newerVersion(m.version,device.firmware))version=m.version,parts=m;}
   if(!version){if(manual)notify('L’écran est à jour ('+device.firmware+').');else offered=false;return;}
-  if(!confirm('Une mise à jour est disponible pour votre écran : version '+version+' (il a la '+device.firmware+').\n\nL’installer maintenant ? Environ 1 minute, puis l’écran redémarre.')){if(!manual)notify('Mise à jour reportée : touchez « Rechercher une mise à jour » quand vous voudrez.');return;}
+  if(!await ask('Mise à jour de l’écran','Version '+version+' disponible (votre écran a '+(device.firmware==='ancienne'?'une version plus ancienne':'la '+device.firmware)+').\n\nL’installer maintenant ? Environ 1 minute, puis l’écran redémarre.','Installer','Plus tard')){if(!manual)notify('Mise à jour reportée : touchez « Rechercher une mise à jour » quand vous voudrez.');return;}
   if(!BLE)parts=(await downloadPack(parts,(l,p)=>{$('updateHint').textContent='Téléchargement ('+l+')…';setProgress('updateProgress',p);})).parts;
   await installParts(version,parts);}
  catch(e){notify(e.message,true);}
  finally{deviceBusy=false;setProgress('updateProgress',null);deviceUI();}}
 function checkUpdate(){offerUpdate(true);}
+/* Fenêtre de confirmation : vraie fenêtre Android dans l'appli, confirm() ailleurs. */
+async function ask(title,text,yes,no){if(window.E87App&&E87App.confirm){try{return !!(await E87App.confirm(title,text,yes,no));}catch(_){}}return confirm(text);}
 async function installFile(file){if(!file||!device||deviceBusy)return;const target=$('otaTarget').value,label=target==='firmware'?'le firmware':'l’interface';
  if(!/\.bin$/i.test(file.name)){notify('Choisissez un fichier .bin.',true);$('otaFile').value='';return;}
  if(!confirm('Installer « '+file.name+' » comme '+label+' ? L’écran redémarrera.')){$('otaFile').value='';return;}
