@@ -5,6 +5,8 @@
   const SERVICE = '87e00001-4b4d-4e57-8a10-0b1e87000001';
   const COMMAND = '87e00002-4b4d-4e57-8a10-0b1e87000001';
   const STATE = '87e00003-4b4d-4e57-8a10-0b1e87000001';
+  const OTA = '87e00004-4b4d-4e57-8a10-0b1e87000001';
+  const otaHook = (name, arg) => later(() => window.E87Ota && window.E87Ota[name](arg));
   const MODES = ['bmw', 'm', 'radar', 'eyes'];
 
   let device = null, command = null, stateChar = null, latest = null;
@@ -63,6 +65,7 @@
     settle(message);
     if (oldState) oldState.removeEventListener('characteristicvaluechanged', onValue);
     if (old) {
+      otaHook('lost');
       old.removeEventListener('gattserverdisconnected', onLost);
       try { if (old.gatt.connected) old.gatt.disconnect(); } catch (_) { /* déjà coupé */ }
     }
@@ -97,6 +100,8 @@
     command = cmd;
     latest = value;
     ready = true;
+    /* Mise à jour par Bluetooth (firmware 0.4.0 et plus ; absente avant). */
+    service.getCharacteristic(OTA).then(c => otaHook('connected', c), () => otaHook('connected', null));
     return value;
   }
 
