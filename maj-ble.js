@@ -173,10 +173,70 @@
     else if (loud) upToDate(version);
   }
 
+  // ---------- Page servie par l'écran (Safari, Wi-Fi BMW_Shadow + 4G/5G du téléphone) ----------
+  const board = !!window.E87WifiBoard;
+  const NO_NET = 'Le téléphone n’a pas accès à Internet : activez les données mobiles (4G/5G) en restant sur le Wi-Fi de l’écran.';
+  function xhr(method, url, opts = {}) {
+    return new Promise((resolve, reject) => {
+      const x = new XMLHttpRequest();
+      x.open(method, url);
+      x.timeout = opts.timeout || 180000;
+      if (opts.responseType) x.responseType = opts.responseType;
+      if (opts.onProgress) (opts.body ? x.upload : x).onprogress = e => { if (e.lengthComputable) opts.onProgress(e.loaded / e.total); };
+      x.onload = () => {
+        if (x.status >= 200 && x.status < 300) return resolve(x.response);
+        let msg = 'Erreur ' + x.status + '.';
+        try { msg = JSON.parse(x.responseText).error || msg; } catch (_) { /* binaire */ }
+        reject(new Error(msg));
+      };
+      x.onerror = x.ontimeout = () => reject(new Error(opts.offline || 'Écran injoignable.'));
+      x.send(opts.body || null);
+    });
+  }
+  async function checkBoard(loud) {
+    try {
+      const st = await (await fetch('/api/status', { cache: 'no-store' })).json();
+      version = st.firmware;
+    } catch (_) { if (loud) failure('Écran injoignable. Rejoignez le Wi-Fi BMW_Shadow.'); return; }
+    try {
+      const r = await fetch(MANIFEST, { cache: 'no-store' });
+      if (!r.ok) throw new Error();
+      manifest = await r.json();
+    } catch (_) { if (loud) failure(NO_NET); return; }
+    if (manifest.firmware && newer(manifest.version, version)) offer(manifest.version, version);
+    else if (loud) upToDate(version);
+  }
+  async function installBoard() {
+    if (busy || !manifest) return;
+    busy = true;
+    try {
+      const parts = (manifest.filesystem ? [['filesystem', manifest.filesystem, 'interface']] : [])
+        .concat([['firmware', manifest.firmware, 'programme']]);
+      const step = 1 / (parts.length * 2);
+      let base = 0;
+      for (const [target, e, label] of parts) {
+        working('Téléchargement (' + label + ')', base);
+        const buf = await xhr('GET', e.url + '?t=' + Date.now(), { responseType: 'arraybuffer', offline: NO_NET, onProgress: p => working('Téléchargement (' + label + ')', base + p * step) });
+        if (!buf || buf.byteLength !== e.size) throw new Error('Fichier téléchargé incomplet : réessayez.');
+        base += step;
+        const form = new FormData();
+        form.append('file', new Blob([buf], { type: 'application/octet-stream' }), target + '.bin');
+        const url = '/api/ota/' + target + '?sha256=' + encodeURIComponent(e.sha256) + (target === 'filesystem' ? '&restart=0' : '');
+        working('Installation (' + label + ')', base);
+        await xhr('POST', url, { body: form, timeout: 300000, onProgress: p => working('Installation (' + label + ')', base + p * step) });
+        base += step;
+      }
+      installed(manifest.version);
+    } catch (e) { failure((e && e.message) || String(e)); }
+    finally { busy = false; }
+  }
+  if (board) window.addEventListener('load', () => setTimeout(() => checkBoard(false), 2500));
+
   // ---------- Bouton et bandeau ----------
   function search() {
     if (busy) return;
     if (native) { busy = true; show('Mises à jour', 'Recherche de mise à jour…'); native.check(); return; }
+    if (board) { show('Mises à jour', 'Recherche de mise à jour…'); checkBoard(true); return; }
     if (ota) { show('Mises à jour', 'Recherche de mise à jour…'); checkWeb(true); return; }
     show('Mises à jour', 'Connectez d’abord l’écran en Bluetooth, puis appuyez à nouveau sur « Mises à jour ».', { close: true });
   }
@@ -184,6 +244,7 @@
   box.addEventListener('click', e => {
     if (e.target.id === 'bleUpdGo') {
       if (native) { if (!busy) { busy = true; working('Préparation', 0); native.install(); } }
+      else if (board) installBoard();
       else installWeb();
     }
     if (e.target.id === 'bleUpdLater' && !busy) box.hidden = true;
