@@ -1,25 +1,25 @@
 {
-  "version": "0.4.7",
+  "version": "0.4.8",
   "firmware": {
-    "url": "https://sanjai02111-sketch.github.io/ab-studio/maj/0.4.7/firmware.bin",
+    "url": "https://sanjai02111-sketch.github.io/ab-studio/maj/0.4.8/firmware.bin",
     "size": 1466832,
-    "sha256": "b8baa26308a029745d706331fa46bd3ad47c5261680e32f2790ef2ce20214709"
+    "sha256": "0ece539574f0f061cf71590e86b37a7b4c7627af8285f3348a53b817c46a4012"
   },
   "filesystem": {
-    "url": "https://sanjai02111-sketch.github.io/ab-studio/maj/0.4.7/littlefs.bin",
+    "url": "https://sanjai02111-sketch.github.io/ab-studio/maj/0.4.8/littlefs.bin",
     "size": 1048576,
-    "sha256": "601211164be1182f94774dd056addc585cc4d15418561586a0803586934d978f"
+    "sha256": "a8069afbac0b122423f21bf40f81e42fab0cb375b77f5ffa90bd6ebe154077d5"
   },
   "app": {
-    "version": "0.4.7",
+    "version": "0.4.8",
     "files": {
       "index.html": {
-        "url": "https://sanjai02111-sketch.github.io/ab-studio/maj/0.4.7/app/index.html",
+        "url": "https://sanjai02111-sketch.github.io/ab-studio/maj/0.4.8/app/index.html",
         "size": 64843,
-        "sha256": "6c6c1658cce7d18c385278ff223a091a88fe43bc9d744b7ee985a863503ecafb"
+        "sha256": "b59421cdaaeeab0d89f9b1357bb8ec810d9bddbab7fc1653ff70d87c5f184d4e"
       },
       "renderers.js": {
-        "url": "https://sanjai02111-sketch.github.io/ab-studio/maj/0.4.7/app/renderers.js",
+        "url": "https://sanjai02111-sketch.github.io/ab-studio/maj/0.4.8/app/renderers.js",
         "size": 8244,
         "sha256": "c048080bf9a6294655d31d536e7ffd2d817cd6fee68e0e701e2bd07a0ee38d36"
       }
