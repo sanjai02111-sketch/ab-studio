@@ -257,6 +257,7 @@
       try {
         const info = await ota.readValue();
         version = new TextDecoder().decode(new Uint8Array(info.buffer, info.byteOffset + 2, info.byteLength - 2));
+        if (info.getUint8(1) === 2) version = JSON.parse(version).fw;   // 0.4.6 et plus : état complet en JSON
         ota.addEventListener('characteristicvaluechanged', onNote);
         await ota.startNotifications();
       } catch (_) { ota = null; return; }
