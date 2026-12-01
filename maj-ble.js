@@ -1,18 +1,22 @@
-/* Mise à jour de l'écran par Bluetooth : la page lit maj/manifest.json (même site),
-   télécharge les fichiers, vérifie leur SHA-256 puis les envoie à l'écran.
-   Protocole : e87-emblem/src/ble_ota.h */
+/* Mise à jour de l'écran depuis AB Studio : bouton « Mises à jour » (carte « Votre écran ») + bandeau.
+   - Appli Android : le module natif window.E87Maj télécharge sur GitHub Pages et envoie en Bluetooth.
+   - Page web (Chrome Android, Bluefy) : Web Bluetooth, même protocole (e87-emblem/src/ble_ota.h). */
 (function () {
   'use strict';
-  const OP = { START: 0xB0, DATA: 0xB2, END: 0xB3, ABORT: 0xB4, REBOOT: 0xB5 };
+  const native = window.E87Maj || null;
+  const MANIFEST = 'https://sanjai02111-sketch.github.io/ab-studio/maj/manifest.json';
+  const OP = { START: 0xB0, DATA: 0xB2, END: 0xB3, ABORT: 0xB4 };
   const WINDOW = 16 * 1024;
   const ERRORS = {
     4: 'Envoi annulé.', 10: 'L’écran est déjà en train de se mettre à jour.', 11: 'Fichier trop gros pour l’écran.',
-    12: 'L’écran n’a pas pu préparer sa mémoire.', 13: 'Paquets reçus dans le désordre.', 14: 'Envoi trop rapide pour l’écran.',
-    15: 'Écriture en mémoire impossible.', 16: 'Fichier abîmé pendant l’envoi (empreinte différente).',
+    12: 'L’écran n’a pas pu préparer sa mémoire.', 13: 'Paquets reçus dans le désordre : réessayez.', 14: 'Envoi trop rapide pour l’écran : réessayez.',
+    15: 'Écriture en mémoire impossible.', 16: 'Fichier abîmé pendant l’envoi : réessayez.',
     17: 'Installation refusée par l’écran.', 18: 'Envoi interrompu trop longtemps.', 19: 'Fichier invalide.'
   };
 
   let ota = null, version = '', manifest = null, busy = false, waiter = null, acked = 0, mtu = 23, failed = 0;
+
+  // ---------- Affichage ----------
   const box = document.createElement('div');
   box.id = 'bleUpdate';
   box.hidden = true;
@@ -24,20 +28,51 @@
     '<div style="height:4px;background:#303947;border-radius:2px;margin-top:8px;overflow:hidden" id="bleUpdBar" hidden>' +
     '<div id="bleUpdFill" style="height:100%;width:0;background:#76b5ff;transition:width .2s"></div></div></div>' +
     '<button id="bleUpdGo" style="flex:none;background:#76b5ff;color:#101318;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600">Installer</button>' +
-    '<button id="bleUpdLater" aria-label="Plus tard" style="flex:none;background:none;color:#9ba8ba;border:0;font-size:20px;padding:4px 6px">×</button>';
-  document.addEventListener('DOMContentLoaded', () => document.body.appendChild(box));
+    '<button id="bleUpdLater" aria-label="Fermer" style="flex:none;background:none;color:#9ba8ba;border:0;font-size:20px;padding:4px 6px">×</button>';
   const $ = id => box.querySelector('#' + id);
 
   function show(title, text, opts = {}) {
     $('bleUpdTitle').textContent = title;
     $('bleUpdText').textContent = text || '';
     $('bleUpdGo').hidden = !opts.button;
+    if (opts.button) $('bleUpdGo').textContent = opts.button;
     $('bleUpdLater').hidden = !opts.close;
     $('bleUpdBar').hidden = opts.progress == null;
     if (opts.progress != null) $('bleUpdFill').style.width = Math.round(opts.progress * 100) + '%';
     box.hidden = false;
   }
+  const working = (text, progress) => show('Mise à jour en cours…', text + ' — gardez l’application ouverte et le téléphone près de l’écran.', { progress });
+  const offer = (v, cur) => show('Mise à jour disponible', 'Version ' + v + ' (l’écran a la ' + cur + '). Environ 2 minutes.', { button: 'Installer', close: true });
+  const upToDate = cur => show('L’écran est à jour', 'Version ' + cur + '.', { close: true });
+  const failure = msg => show('Mise à jour non installée', msg + ' L’écran garde sa version actuelle.', { close: true });
+  const installed = v => show('Mise à jour installée', 'L’écran redémarre en ' + v + '. Reconnectez-le dans quelques secondes.', { close: true });
 
+  document.addEventListener('DOMContentLoaded', () => {
+    document.body.appendChild(box);
+    const ble = document.getElementById('bleConnect');
+    if (!ble) return;
+    const btn = document.createElement('button');
+    btn.className = ble.className;
+    btn.id = 'majButton';
+    btn.textContent = 'Mises à jour';
+    const off = document.getElementById('disconnect');
+    if (off && off.parentNode === ble.parentNode) ble.parentNode.insertBefore(btn, off);
+    else ble.parentNode.appendChild(btn);
+    btn.addEventListener('click', search);
+  });
+
+  // ---------- Appli Android (module natif) ----------
+  window.e87MajEvent = e => {
+    if (e.state === 'checking') show('Mises à jour', e.message);
+    else if (e.state === 'available') { busy = false; offer(e.version, e.current); }
+    else if (e.state === 'uptodate') { busy = false; upToDate(e.current); }
+    else if (e.state === 'progress') working(e.message, e.progress == null ? 0 : e.progress);
+    else if (e.state === 'done') { busy = false; installed(e.version); }
+    else if (e.state === 'error') { busy = false; failure(e.message); }
+    else if (e.state === 'busy') show('Mises à jour', e.message, { close: true });
+  };
+
+  // ---------- Web Bluetooth ----------
   function newer(a, b) {
     const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
     for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
@@ -64,7 +99,7 @@
   const sendSafe = buf => ota.writeValueWithResponse ? ota.writeValueWithResponse(buf) : ota.writeValue(buf);
 
   async function fetchPart(entry) {
-    const r = await fetch(new URL(entry.url, location.href).pathname, { cache: 'no-store' });
+    const r = await fetch(entry.url, { cache: 'no-store' });
     if (!r.ok) throw new Error('Téléchargement impossible (' + r.status + ').');
     const data = new Uint8Array(await r.arrayBuffer());
     const sha = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
@@ -75,13 +110,12 @@
 
   async function sendPart(target, part, label, base, total) {
     const start = new Uint8Array(38);
-    const dv = new DataView(start.buffer);
-    start[0] = OP.START; start[1] = target; dv.setUint32(2, part.data.length, true); start.set(part.sha, 6);
+    start[0] = OP.START; start[1] = target; new DataView(start.buffer).setUint32(2, part.data.length, true); start.set(part.sha, 6);
     failed = 0;
     const ready = wait(15000);
     await sendSafe(start);
     const first = await ready;
-    if (first.code === 3) return false;               // déjà identique sur l'écran
+    if (first.code === 3) return false;
     if (first.code !== 1) throw new Error(ERRORS[first.code] || 'Refus de l’écran (' + first.code + ').');
 
     const chunk = Math.max(20, Math.min(mtu - 3, 512) - 5);
@@ -99,11 +133,7 @@
       pkt.set(part.data.subarray(sent, sent + n), 5);
       await send(pkt);
       sent += n;
-      const now = Date.now();
-      if (now - lastShown > 250) {
-        lastShown = now;
-        show('Mise à jour en cours…', label + ' — ne fermez pas la page, gardez le téléphone près de l’écran.', { progress: (base + sent) / total });
-      }
+      if (Date.now() - lastShown > 250) { lastShown = Date.now(); working(label, (base + sent) / total); }
     }
     while (acked < part.data.length) {
       const r = await wait(15000, true);
@@ -116,51 +146,60 @@
     return true;
   }
 
-  async function install() {
+  async function installWeb() {
     if (busy || !ota) return;
     busy = true;
     try {
-      show('Mise à jour ' + manifest.version, 'Téléchargement…', { progress: 0 });
+      working('Téléchargement', 0);
       const fw = await fetchPart(manifest.firmware);
       const fs = manifest.filesystem ? await fetchPart(manifest.filesystem) : null;
       const total = fw.data.length + (fs ? fs.data.length : 0);
       if (fs) await sendPart(1, fs, 'Interface', 0, total);
       await sendPart(0, fw, 'Programme', fs ? fs.data.length : 0, total);
-      show('Mise à jour installée', 'L’écran redémarre en ' + manifest.version + '. Reconnectez-le dans quelques secondes.', { close: true });
+      installed(manifest.version);
     } catch (e) {
       try { if (ota) await sendSafe(new Uint8Array([OP.ABORT])); } catch (_) { /* liaison coupée */ }
-      show('Mise à jour non installée', ((e && e.message) || e) + ' L’écran garde sa version actuelle.', { button: true, close: true });
-      $('bleUpdGo').textContent = 'Réessayer';
+      failure((e && e.message) || String(e));
     } finally { busy = false; }
   }
 
-  async function check() {
+  async function checkWeb(loud) {
     try {
-      const r = await fetch('maj/manifest.json', { cache: 'no-store' });
-      if (!r.ok) return;
+      const r = await fetch(MANIFEST, { cache: 'no-store' });
+      if (!r.ok) throw new Error();
       manifest = await r.json();
-      if (!manifest.firmware || !newer(manifest.version, version)) return;
-      $('bleUpdGo').textContent = 'Installer';
-      show('Mise à jour disponible', 'Version ' + manifest.version + ' (l’écran a la ' + version + '). Environ 2 minutes.', { button: true, close: true });
-    } catch (_) { /* pas d'Internet : on réessaiera à la prochaine connexion */ }
+    } catch (_) { if (loud) failure('Pas d’accès à Internet.'); return; }
+    if (manifest.firmware && newer(manifest.version, version)) offer(manifest.version, version);
+    else if (loud) upToDate(version);
+  }
+
+  // ---------- Bouton et bandeau ----------
+  function search() {
+    if (busy) return;
+    if (native) { busy = true; show('Mises à jour', 'Recherche de mise à jour…'); native.check(); return; }
+    if (ota) { show('Mises à jour', 'Recherche de mise à jour…'); checkWeb(true); return; }
+    show('Mises à jour', 'Connectez d’abord l’écran en Bluetooth, puis appuyez à nouveau sur « Mises à jour ».', { close: true });
   }
 
   box.addEventListener('click', e => {
-    if (e.target.id === 'bleUpdGo') install();
+    if (e.target.id === 'bleUpdGo') {
+      if (native) { if (!busy) { busy = true; working('Préparation', 0); native.install(); } }
+      else installWeb();
+    }
     if (e.target.id === 'bleUpdLater' && !busy) box.hidden = true;
   });
 
   window.E87Ota = {
     async connected(characteristic) {
       ota = characteristic;
-      if (!ota) return;   // firmware antérieur à 0.4.0 : pas de mise à jour Bluetooth
+      if (!ota) return;
       try {
         const info = await ota.readValue();
         version = new TextDecoder().decode(new Uint8Array(info.buffer, info.byteOffset + 2, info.byteLength - 2));
         ota.addEventListener('characteristicvaluechanged', onNote);
         await ota.startNotifications();
       } catch (_) { ota = null; return; }
-      check();
+      checkWeb(false);
     },
     lost() {
       if (ota) ota.removeEventListener('characteristicvaluechanged', onNote);
