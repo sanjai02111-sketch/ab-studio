@@ -75,7 +75,7 @@
       let first = null;   // lecture chiffrée : l'iPhone demande le code d'appairage la première fois
       for (let i = 0; !first; i++) {
         try { first = await st.readValue(); }
-        catch (e) { if (i >= 2 || !gatt.connected) throw new Error('Appairage refusé ou annulé.'); await pause(1000); }
+        catch (e) { if (i >= 20 || !gatt.connected) throw new Error('Appairage refusé ou annulé.'); await pause(1500); }   // le temps de taper le code
       }
       packet = parseState(first);
       st.addEventListener('characteristicvaluechanged', onState);

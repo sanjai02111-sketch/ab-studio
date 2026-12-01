@@ -130,7 +130,7 @@ function adoptDevice(s){const st=s.state,patch={};
  if(patch.mode&&patch.mode!==settings.mode)animTime=1.4;
  settings={...settings,...patch};save();ui();
  notify('Écran connecté. Ses réglages actuels sont chargés.');}
-async function poll(){if(document.hidden||deviceBusy)return;try{const s=await api.status();const first=!device;device=s;if(first&&!adopted){adopted=true;adoptDevice(s);}else deviceUI();}catch(_){if(device)notify('Liaison avec l’écran perdue. Vos réglages restent sur ce téléphone.',true);device=null;adopted=false;deviceUI();}}
+async function poll(){if(document.hidden||deviceBusy)return;try{const s=await api.status();const first=!device;device=s;if(first&&!adopted){adopted=true;offered=false;adoptDevice(s);setTimeout(()=>offerUpdate(false),1500);}else deviceUI();}catch(_){if(device)notify('Liaison avec l’écran perdue. Vos réglages restent sur ce téléphone.',true);device=null;adopted=false;deviceUI();}}
 function scheduleSync(){if(!device)return;clearTimeout(syncTimer);syncTimer=setTimeout(sync,200);}
 async function sync(){if(!device)return;if(syncing){pendingSync=true;return;}syncing=true;
  try{const p={brightness:settings.brightness,speed:settings.speed};if(settings.mode!=='custom'||(imageSynced&&device.media&&device.media.customImage))p.mode=deviceMode();device=await api.setState(p);deviceUI();}
@@ -142,7 +142,7 @@ function draw(){if(!ctx)return;
  if(settings.mode==='custom'&&image){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,480,480);ctx.beginPath();ctx.arc(240,240,240,0,Math.PI*2);ctx.clip();const scale=settings.fit==='cover'?Math.max(480/image.naturalWidth,480/image.naturalHeight):Math.min(480/image.naturalWidth,480/image.naturalHeight),w=image.naturalWidth*scale,h=image.naturalHeight*scale;ctx.drawImage(image,(480-w)/2,(480-h)/2,w,h);ctx.fillStyle='rgba(0,0,0,'+(1-settings.brightness/100)+')';ctx.fillRect(0,0,480,480);ctx.restore();return;}
  window.EmblemRenderer.draw(ctx,480,settings.mode,animTime,settings.brightness);}
 function tick(time){const delta=lastTime?Math.min(.12,(time-lastTime)/1000):0;lastTime=time;if(!paused&&!document.hidden)animTime+=delta*settings.speed;if(!document.hidden&&time-lastDraw>=1000/30){if(!FIXED.includes(settings.mode)&&!paused)draw();lastDraw=time;}requestAnimationFrame(tick);}
-function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);}
+function download(blob,name){if(window.AndroidBridge&&AndroidBridge.exportFile){const fr=new FileReader();fr.onload=()=>AndroidBridge.exportFile(String(fr.result).split(',')[1],name,blob.type||'application/octet-stream');fr.readAsDataURL(blob);return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);}
 function rawFrame(){const previous=settings.brightness;let data;try{settings.brightness=100;draw();data=ctx.getImageData(0,0,480,480).data;}finally{settings.brightness=previous;draw();}const bytes=new Uint8Array(480*480*2);for(let p=0;p<480*480;p++){const value=((data[p*4]&248)<<8)|((data[p*4+1]&252)<<3)|(data[p*4+2]>>3);bytes[p*2]=value&255;bytes[p*2+1]=value>>8;}return bytes;}
 
 /* ---------- Image personnelle ---------- */
@@ -158,24 +158,55 @@ async function sendImage(){if(!device||deviceBusy||!image)return;if(settings.mod
 /* ---------- Mises à jour ---------- */
 const MANIFEST='https://sanjai02111-sketch.github.io/ab-studio/maj/manifest.json';
 const NO_NET='Le téléphone n’a pas accès à Internet. Activez les données mobiles (4G/5G), puis réessayez.';
-function fetchBin(url,onProgress){return new Promise((resolve,reject)=>{const x=new XMLHttpRequest();x.open('GET',url+(url.includes('?')?'&':'?')+'t='+Date.now());x.responseType='arraybuffer';x.timeout=180000;
+function fetchBin(url,onProgress){if(window.E87Download)return window.E87Download(url).catch(e=>{throw new Error(e.name==='NetworkError'?NO_NET:e.message);});return new Promise((resolve,reject)=>{const x=new XMLHttpRequest();x.open('GET',url+(url.includes('?')?'&':'?')+'t='+Date.now());x.responseType='arraybuffer';x.timeout=180000;
  x.onprogress=e=>{if(onProgress&&e.lengthComputable)onProgress(e.loaded/e.total);};
  x.onload=()=>x.status===200?resolve(x.response):reject(new Error('Serveur de mises à jour indisponible ('+x.status+').'));x.onerror=x.ontimeout=()=>reject(new Error(NO_NET));x.send();});}
 function newerVersion(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false;}
-async function checkUpdate(){if(!device||deviceBusy)return;deviceBusy=true;deviceUI();$('updateHint').textContent='Recherche sur le serveur…';
- try{let m;try{m=JSON.parse(new TextDecoder().decode(await fetchBin(MANIFEST)));}catch(e){throw new Error(e.message===NO_NET?NO_NET:'Serveur de mises à jour illisible.');}
-  $('srvVersion').textContent=m.version||'—';if(device.update)device.update.available=m.version;
-  if(!m.firmware||!newerVersion(m.version,device.firmware)){notify('L’écran est à jour ('+device.firmware+').');return;}
-  if(!confirm('Version '+m.version+' disponible (l’écran a la '+device.firmware+'). L’installer maintenant ? Environ 1 minute, puis l’écran redémarre.'))return;
-  const parts=(m.filesystem?[['filesystem',m.filesystem,'interface']]:[]).concat([['firmware',m.firmware,'programme']]);
-  for(const[target,e,label]of parts){$('updateHint').textContent='Téléchargement ('+label+')…';
-   const buf=await fetchBin(e.url,p=>setProgress('updateProgress',p));
-   if(buf.byteLength!==e.size)throw new Error('Fichier téléchargé incomplet : réessayez.');
-   $('updateHint').textContent='Installation sur l’écran ('+label+')…';
-   await installPart(target,buf,e.sha256,p=>setProgress('updateProgress',p));}
-  notify('Version '+m.version+' installée. L’écran redémarre : reconnectez-vous dans 20 s.');}
+/* Version de cette page dans l'appli Android (remplacée à la publication) ; la page de l'écran et Bluefy l'ignorent. */
+const PAGE_VERSION='__PAGE_VERSION__';
+const partList=m=>(m.filesystem?[['filesystem',m.filesystem,'interface']]:[]).concat([['firmware',m.firmware,'programme']]);
+async function readManifest(){try{return JSON.parse(new TextDecoder().decode(await fetchBin(MANIFEST)));}catch(e){throw new Error(e.message===NO_NET?NO_NET:'Serveur de mises à jour illisible.');}}
+/* Mise à jour gardée sur le téléphone (Bluefy, appli Android) : téléchargée dès qu'il y a Internet,
+   installée plus tard, même sans réseau, quand l'écran est connecté. */
+function updDb(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('stockage'));const r=indexedDB.open('e87-maj',1);r.onupgradeneeded=()=>r.result.createObjectStore('maj');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function packGet(){try{const db=await updDb();try{return await new Promise((res,rej)=>{const q=db.transaction('maj').objectStore('maj').get('pack');q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error);});}finally{db.close();}}catch(_){return null;}}
+async function packPut(v){try{const db=await updDb();try{await new Promise((res,rej)=>{const tx=db.transaction('maj','readwrite');tx.objectStore('maj').put(v,'pack');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}finally{db.close();}}catch(_){}}
+async function downloadPack(m,onProgress){const parts=[];const list=partList(m);
+ for(let i=0;i<list.length;i++){const[target,e,label]=list[i];const buf=await fetchBin(e.url,p=>onProgress&&onProgress(label,(i+p)/list.length));
+  if(buf.byteLength!==e.size||(window.crypto&&crypto.subtle&&await sha256Hex(buf)!==e.sha256))throw new Error('Fichier téléchargé abîmé : réessayez.');
+  parts.push({target,label,sha:e.sha256,buf});}
+ return{version:m.version,parts};}
+let pack=null,prefetching=null,offered=false;
+function prefetch(){if(!BLE||prefetching)return prefetching;prefetching=(async()=>{
+ try{const m=await readManifest();updateAppPage(m);
+  if(!m.firmware)return;pack=await packGet();if(pack&&pack.version===m.version)return;
+  const fresh=await downloadPack(m);pack=fresh;await packPut(fresh);}
+ catch(_){if(!pack)pack=await packGet();}
+ finally{prefetching=null;if(device&&!offered)offerUpdate(false);}})();return prefetching;}
+/* Appli Android : nouvelle version de la page téléchargée maintenant, affichée au prochain lancement. */
+function updateAppPage(m){if(!window.E87App||!m.app||PAGE_VERSION.startsWith('__')||!newerVersion(m.app.version,PAGE_VERSION))return;
+ window.E87App.installPage(m.app).then(()=>notify('L’application a été mise à jour : la nouvelle version s’affichera au prochain lancement.')).catch(()=>{});}
+async function installParts(version,parts){
+ for(const part of parts){$('updateHint').textContent='Installation sur l’écran ('+part.label+')…';
+  const ok=await installPart(part.target,part.buf,part.sha,p=>setProgress('updateProgress',p));
+  if(ok===false)continue;}
+ notify('Version '+version+' installée. L’écran redémarre : reconnectez-vous dans 20 s.');}
+/* À la connexion (manual=false) ou sur « Rechercher une mise à jour » (manual=true). */
+async function offerUpdate(manual){if(!device||deviceBusy)return;if(!manual&&offered)return;offered=true;
+ deviceBusy=true;deviceUI();
+ try{let version=null,parts=null;
+  if(BLE){if(manual){$('updateHint').textContent='Recherche sur le serveur…';try{const m=await readManifest();updateAppPage(m);if(m.firmware&&(!pack||pack.version!==m.version)&&newerVersion(m.version,device.firmware)){pack=await downloadPack(m,(l,p)=>{$('updateHint').textContent='Téléchargement ('+l+')…';setProgress('updateProgress',p);});await packPut(pack);}else if(!pack)pack=await packGet();if(m.version)$('srvVersion').textContent=m.version;}catch(e){if(!pack)pack=await packGet();if(!pack)throw e;}}
+   if(pack&&newerVersion(pack.version,device.firmware)){version=pack.version;parts=pack.parts;}}
+  else{let m;try{$('updateHint').textContent='Recherche sur le serveur…';m=await readManifest();}catch(e){if(manual)throw e;return;}
+   $('srvVersion').textContent=m.version||'—';if(device.update)device.update.available=m.version;
+   if(m.firmware&&newerVersion(m.version,device.firmware))version=m.version,parts=m;}
+  if(!version){if(manual)notify('L’écran est à jour ('+device.firmware+').');else offered=false;return;}
+  if(!confirm('Une mise à jour est disponible pour votre écran : version '+version+' (il a la '+device.firmware+').\n\nL’installer maintenant ? Environ 1 minute, puis l’écran redémarre.')){if(!manual)notify('Mise à jour reportée : touchez « Rechercher une mise à jour » quand vous voudrez.');return;}
+  if(!BLE)parts=(await downloadPack(parts,(l,p)=>{$('updateHint').textContent='Téléchargement ('+l+')…';setProgress('updateProgress',p);})).parts;
+  await installParts(version,parts);}
  catch(e){notify(e.message,true);}
  finally{deviceBusy=false;setProgress('updateProgress',null);deviceUI();}}
+function checkUpdate(){offerUpdate(true);}
 async function installFile(file){if(!file||!device||deviceBusy)return;const target=$('otaTarget').value,label=target==='firmware'?'le firmware':'l’interface';
  if(!/\.bin$/i.test(file.name)){notify('Choisissez un fichier .bin.',true);$('otaFile').value='';return;}
  if(!confirm('Installer « '+file.name+' » comme '+label+' ? L’écran redémarrera.')){$('otaFile').value='';return;}
@@ -212,6 +243,6 @@ $('helpButton').addEventListener('click',()=>$('installDialog').showModal());$('
 document.querySelectorAll('[data-thumb]').forEach(c=>window.EmblemRenderer.draw(c.getContext('2d',{alpha:false}),120,c.dataset.thumb,1.4));
 const wantedCustom=settings.mode==='custom';if(wantedCustom)settings.mode='bmw';ui();requestAnimationFrame(tick);
 loadStoredImage().then(file=>{if(file)return decodeImage(file).then(()=>{$('mediaStatus').textContent='✓ Image retrouvée sur ce téléphone.';if(wantedCustom&&(!device||device.state.mode==='image'))settings.mode='custom';ui();});}).catch(()=>{$('mediaStatus').textContent='Le stockage local des images est indisponible ici. L’essai pour cette session reste possible.';});
-poll();setInterval(poll,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
+poll();setInterval(poll,4000);if(BLE){prefetch();addEventListener('online',prefetch);}document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
 })();
 </script></body></html>

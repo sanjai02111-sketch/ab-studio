@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101318"><meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="AB Studio"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
+<meta name="description" content="AB Studio : personnalisez et pilotez votre emblème E87 depuis iPhone ou Android.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' blob: data:; connect-src 'self' https://sanjai02111-sketch.github.io; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AB Studio — Mon emblème</title>
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#101318;color:#edf2f9;--blue:#76b5ff;--muted:#9ba8ba;--line:#303947;--panel:#1a2028}*{box-sizing:border-box}body{margin:0;background:#101318;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}button,input,select{font:inherit}button,a,label,input,select{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px}a{color:var(--blue)}button{border:0}h1,h2,p{margin:0}[hidden]{display:none!important}.wrap{max-width:1040px;margin:auto;padding:0 26px 40px}.header{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:16px}.brand{display:flex;align-items:center;gap:13px;font-size:13px;letter-spacing:2px;font-weight:650}.performance-logo{display:block;flex:none;width:58px;height:34px}.brand>span{white-space:nowrap}.pill{display:inline-flex;align-items:center;gap:6px;font-size:10px;color:#bac5d3;border:1px solid #465364;border-radius:20px;padding:9px 11px;white-space:nowrap}.connection-dot{width:6px;height:6px;flex:none;background:#8a98aa;border-radius:50%}.pill[data-connected=true]{color:#a7e6c7;border-color:#365b4d;background:#19362a55}.pill[data-connected=true] .connection-dot{background:#81dfb1;box-shadow:0 0 8px #81dfb133}.intro{padding:29px 0 24px}.intro small{font-size:10px;color:var(--blue);letter-spacing:2px}.intro h1{font-size:31px;line-height:1.2;letter-spacing:-1.1px;font-weight:550;margin-top:9px}.intro p{font-size:12px;line-height:1.65;color:var(--muted);margin-top:10px}.primary,.secondary,.plain{min-height:42px;border-radius:9px;padding:10px 14px;font-size:11px;font-weight:600}.primary{background:var(--blue);color:#112238}.secondary{background:#2a3442;border:1px solid #44546a}.plain{background:transparent;color:var(--muted)}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;overflow:hidden}.card-head{display:flex;align-items:center;justify-content:space-between;padding:21px 22px 0;gap:12px}.card-head h2{font-size:13px;font-weight:600}.small-label{font-size:9px;color:var(--blue);letter-spacing:1px}.preview{background:radial-gradient(ellipse at 50% 40%,#2c3543,#171c24 65%)}.stage{display:grid;place-items:center;padding:28px 30px 23px}.rim{width:min(100%,330px);aspect-ratio:1;border-radius:50%;padding:8px;background:linear-gradient(135deg,#929aa5,#14171c 26%,#87919e 48%,#181c22 66%,#6c7684 90%);box-shadow:0 20px 30px #0006,0 0 0 1px #020407}.glass{height:100%;border-radius:50%;overflow:hidden;background:#000;border:3px solid #080a0d}canvas.main{display:block;width:100%;height:100%;aspect-ratio:1}canvas.thumb{width:46px;height:46px;border-radius:50%;display:block;flex:none}.caption{text-align:center;padding:0 16px 17px}.caption strong{display:block;font-size:16px;font-weight:550}.caption p{font-size:10px;color:var(--muted);margin-top:7px}.tools{display:flex;justify-content:center;gap:6px;margin-top:8px}.tools button{font-size:10px}.specs{border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:16px 10px;font-size:10px;color:var(--muted)}.specs strong{display:block;font-size:12px;font-weight:500;color:#dde5f1;text-align:center;margin-bottom:5px}.stack{display:grid;gap:18px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:17px 18px 20px}.mode{position:relative;display:flex;align-items:center;gap:10px;padding:13px 10px;min-height:83px;border:1px solid #343e4d;border-radius:11px;text-align:left;background:#121820}.mode[aria-pressed=true]{border-color:var(--blue);background:#20324c;box-shadow:inset 0 0 0 1px #76b5ff25}.mode strong{display:block;font-size:11px;line-height:1.4}.mode small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.mode.custom{grid-column:1/-1;justify-content:center;min-height:47px}.settings{padding:0 22px 20px}.setting{padding-top:19px}.setting-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin-bottom:7px}.setting output{color:var(--blue);font-variant-numeric:tabular-nums}.setting input[type=range]{width:100%;height:28px;accent-color:var(--blue);margin:0;cursor:pointer}.hint{font-size:9px;line-height:1.6;color:var(--muted);margin-top:5px}.media{margin-top:20px;padding:22px}.media h2{font-size:13px;font-weight:600}.media p{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}.media-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.file-label{position:relative;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer}.file-label input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.file-label[data-disabled=true]{opacity:.45;pointer-events:none}.media-options{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px}.media-options select,.inline-select{background:#111822;color:#e7edf5;border:1px solid #435168;border-radius:7px;padding:8px}.mstripes{display:inline-flex;gap:3px;transform:skew(-20deg);margin-right:9px}.mstripes i{height:13px;width:6px;background:#6dc9ff}.mstripes i:nth-child(2){background:#4852bd}.mstripes i:nth-child(3){background:#e94056}.footer{font-size:9px;color:#9ba8ba;line-height:1.7;padding-top:15px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 12px}.footer button{font-size:10px;line-height:1.4;padding:12px 10px;min-height:48px;color:#b8c8dd;border:1px solid #435168;border-radius:9px;background:#1a2432}.notice{font-size:10px;line-height:1.7;color:var(--muted);padding-top:15px}.toast{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:20;max-width:90vw;background:#283b55;border:1px solid #7094c3;border-radius:12px;padding:13px 17px;font-size:12px;line-height:1.5;box-shadow:0 14px 40px #0006}.toast.error{background:#442c30;border-color:#a3737a}dialog{width:calc(100% - 28px);max-width:540px;max-height:85vh;overflow:auto;border:1px solid #45546b;border-radius:19px;background:#1a232f;color:#e9eff8;padding:23px;box-shadow:0 30px 90px #0008}dialog::backdrop{background:#05090dc9;backdrop-filter:blur(4px)}dialog h2{font-size:18px;font-weight:550;margin-bottom:15px}dialog h3{font-size:13px;font-weight:600;margin:16px 0 4px}dialog p,dialog li{font-size:12px;line-height:1.8;color:#b2c0d3}dialog ol{padding-left:21px;margin:4px 0}dialog .primary{margin-top:18px;width:100%}.fullscreen{position:fixed;inset:0;z-index:30;background:#000;display:grid;place-items:center;padding:max(12px,env(safe-area-inset-top)) 10px}.fullscreen .rim{width:min(90vw,88dvh);max-width:620px}.fullscreen-exit{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:31;background:#253448e8;border:1px solid #5a7190;border-radius:100px;padding:11px 14px;color:#fff;font-size:11px}.stage.fullscreen .rim{box-shadow:none}.stage.fullscreen .glass{border:0}.fullscreen-note{position:fixed;bottom:18px;text-align:center;left:12px;right:12px;font-size:10px;color:#97a8be;z-index:31;pointer-events:none}
+.speed-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.65fr);gap:6px;margin:12px 0 8px}.speed-option,.speed-custom{min-width:0;min-height:58px;border:1px solid #435168;border-radius:10px;background:#121820;color:#edf2f9}.speed-option{font-size:13px;font-weight:600;padding:8px 2px;font-variant-numeric:tabular-nums}.speed-option[aria-pressed=true],.speed-custom[data-active=true]{background:#20324c;border-color:var(--blue);box-shadow:inset 0 0 0 1px #76b5ff25}.speed-custom{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 4px;cursor:text}.speed-custom>span:first-child{font-size:9px;color:#b7c7dc;white-space:nowrap}.speed-custom-value{display:flex;align-items:center;justify-content:center;gap:3px;font-size:12px;color:var(--blue)}.speed-custom input{min-width:0;width:4.1em;border:0;border-radius:4px;background:#080e17;color:#edf2f9;padding:4px 2px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}.speed-custom[data-disabled=true]{opacity:.45;cursor:default}.speed-custom:focus-within{outline:2px solid var(--blue);outline-offset:2px}.footer{margin-top:20px}
+.mode.wide{grid-column:1/-1;min-height:62px}.off-thumb{width:46px;height:46px;border-radius:50%;background:#000;border:1px solid #343e4d;display:grid;place-items:center;flex:none}.off-thumb svg{width:20px;height:20px;fill:none;stroke:#9ba8ba;stroke-width:2;stroke-linecap:round}
+progress{display:block;width:100%;height:6px;margin-top:12px;accent-color:var(--blue)}.kv{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);margin-top:12px}.kv strong{color:#dde5f1;font-weight:500;text-align:right}@media(max-width:760px){.wrap{padding:0 17px 28px}.header{height:73px}.brand{font-size:11px;gap:9px;letter-spacing:1.5px}.performance-logo{width:50px;height:31px}.pill{font-size:9px;padding:8px}.intro{padding:24px 0 19px}.intro h1{font-size:28px}.intro p{font-size:11px;max-width:330px}.layout{grid-template-columns:1fr;gap:17px}.stage{padding:23px 34px 20px}.rim{max-width:308px}.card-head{padding-top:19px}.modes{padding-top:15px}.mode{min-height:88px;padding:12px}.mode.wide{min-height:62px}.mode strong{font-size:12px}.stack{gap:17px}.settings{padding-bottom:18px}.media{margin-top:17px;padding:20px}.footer{align-items:center}.notice{font-size:9px}.specs{padding:14px 4px}.stage.fullscreen{padding:0}.stage.fullscreen .rim{max-width:620px}.fullscreen-note{font-size:9px}}
+</style></head><body><div class="wrap">
+<header class="header"><div class="brand"><svg class="performance-logo" viewBox="0 0 132 74" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="M Performance" focusable="false"><path fill="#6dc9ff" d="M19 8H32L17 51H4Z"/><path fill="#4852bd" d="M36 8H49L34 51H21Z"/><path fill="#e94056" d="M53 8H66L51 51H38Z"/><path fill="#edf2f9" d="M56 51L71 8H84L89 31L108 8H124L109 51H97L106 24L86 51H78L74 25L65 51Z"/><text x="6" y="68" fill="#edf2f9" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.25">PERFORMANCE</text></svg><span>AB STUDIO</span></div><span class="pill" id="connectionBadge" data-connected="false" role="status" aria-live="polite" aria-label="Écran déconnecté"><span class="connection-dot" aria-hidden="true"></span><span id="connectionText">DÉCONNECTÉ</span></span></header>
+<main><div class="intro"><small>VOTRE ATELIER PERSONNEL</small><h1>Votre emblème. Votre style.</h1><p>Choisissez votre animation, sa luminosité et son rythme. Les changements s’appliquent en direct sur l’écran.</p></div>
+<div class="layout"><section class="card preview"><div class="card-head"><h2>Votre emblème en direct</h2><span class="small-label">APERÇU 480 PX</span></div><div class="stage" id="stage"><div class="rim"><div class="glass"><canvas class="main" id="screen" width="480" height="480" role="img" aria-label="Aperçu rond de l’emblème"></canvas></div></div></div><div class="caption"><strong id="modeName">BMW Classique</strong><p id="modeDescription">Un logo fixe et intemporel.</p><div class="tools"><button class="plain" id="pauseButton" aria-pressed="false">Pause</button><button class="plain" id="fullscreenButton">Plein écran</button><button class="plain" id="captureButton">Photo PNG</button></div></div><div class="specs"><span><strong>480 × 480</strong>Pixels</span><span><strong>iPhone · Android</strong>Même application</span><span><strong>Wi-Fi local</strong>Sans Internet</span></div></section>
+<div class="stack"><section class="card"><div class="card-head"><h2>Choisir votre animation</h2><span class="small-label">01 — VISUEL</span></div><div class="modes" role="group" aria-label="Modes d’animation"><button class="mode" data-mode="bmw" aria-pressed="true"><canvas class="thumb" width="120" height="120" data-thumb="bmw" aria-hidden="true"></canvas><span><strong>BMW Classique</strong><small>Logo fixe</small></span></button><button class="mode" data-mode="m" aria-pressed="false"><canvas class="thumb" width="120" height="120" data-thumb="m" aria-hidden="true"></canvas><span><strong>M Performance</strong><small>Signature lumineuse</small></span></button><button class="mode" data-mode="radar" aria-pressed="false"><canvas class="thumb" width="120" height="120" data-thumb="radar" aria-hidden="true"></canvas><span><strong>Radar</strong><small>Balayage circulaire</small></span></button><button class="mode" data-mode="eyes" aria-pressed="false"><canvas class="thumb" width="120" height="120" data-thumb="eyes" aria-hidden="true"></canvas><span><strong>Regard</strong><small>Yeux animés</small></span></button><button class="mode wide" data-mode="off" aria-pressed="false"><span class="off-thumb" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg></span><span><strong>Écran éteint</strong><small>Mode route : noir complet</small></span></button><button class="mode custom" id="customMode" data-mode="custom" aria-pressed="false" hidden>Mon image personnelle</button></div></section>
+<section class="card"><div class="card-head"><h2>Affiner le rendu</h2><span class="small-label">02 — RÉGLAGES</span></div><div class="settings"><div class="setting"><div class="setting-top"><label for="brightness">Luminosité</label><output id="brightnessValue" for="brightness">70 %</output></div><input id="brightness" type="range" min="0" max="100" value="70" step="1"></div><div class="setting"><div class="setting-top"><span id="speedLabel">Vitesse de l’animation</span><output id="speedValue" aria-live="polite">1 ×</output></div><div class="speed-options" role="group" aria-labelledby="speedLabel"><button class="speed-option" data-speed="0.5" aria-pressed="false" type="button">0,5×</button><button class="speed-option" data-speed="1" aria-pressed="true" type="button">1×</button><button class="speed-option" data-speed="2" aria-pressed="false" type="button">2×</button><label class="speed-custom" id="customSpeedBox" data-active="false"><span>Personnalisée</span><span class="speed-custom-value"><input id="customSpeed" type="text" inputmode="decimal" enterkeyhint="done" value="1,5" maxlength="5" autocomplete="off" spellcheck="false" aria-label="Vitesse personnalisée" aria-describedby="speedHint"><span aria-hidden="true">×</span></span></label></div><p class="hint" id="speedHint">Personnalisée : de 0,1 à 10 ×, par exemple 1,25.</p></div></div></section></div></div>
+<section class="card media"><h2>Votre propre image</h2><p>Importez un logo ou une photo et ajustez son cadrage dans l’écran rond. L’image reste sur ce téléphone jusqu’à ce que vous l’envoyiez à l’écran.</p><div class="media-actions"><label class="secondary file-label" id="mediaLabel">Choisir une image<input id="mediaInput" type="file" accept="image/png,image/jpeg,image/webp" aria-label="Importer une image PNG, JPEG ou WebP"></label><button class="primary" id="sendImage" hidden disabled>Envoyer à l’écran</button><button class="plain" id="removeMedia" hidden>Retirer mon image</button><button class="plain" id="exportRaw">Exporter pour la microSD</button></div><div class="media-options" id="mediaOptions" hidden><span id="mediaName">Mon image</span><label>Cadrage <select id="fit"><option value="contain">Image entière</option><option value="cover">Remplir le rond</option></select></label></div><progress id="mediaProgress" max="1" value="0" hidden></progress><p id="mediaStatus" class="hint" role="status">PNG, JPEG ou WebP · 10 Mo maximum.</p></section>
+<section class="card media"><div class="setting-top"><h2>Votre écran</h2><span class="small-label" id="deviceBadge">NON CONNECTÉ</span></div><p id="deviceStatus" role="status">Rejoignez le Wi-Fi de l’emblème puis ouvrez http://192.168.4.1.</p><p class="hint" id="deviceHint">Vous pouvez préparer vos réglages dès maintenant : ils seront appliqués à la connexion.</p><div class="media-actions" id="bleActions" hidden><button class="secondary" id="bleConnect">Connexion Bluetooth</button><button class="plain" id="bleDisconnect" hidden>Déconnecter</button></div></section>
+<section class="card media"><div class="setting-top"><h2>Mises à jour</h2><span class="small-label">FIRMWARE · INTERFACE</span></div><div class="kv"><span>Version de l’écran</span><strong id="fwVersion">—</strong></div><div class="kv"><span>Dernière version sur le serveur</span><strong id="srvVersion">—</strong></div><p id="updateHint" role="status">Connectez-vous à l’écran pour gérer ses mises à jour.</p><progress id="updateProgress" max="1" value="0" hidden></progress><div class="media-actions"><button class="secondary" id="checkUpdate" disabled>Rechercher une mise à jour</button></div><div class="media-options" hidden><span>Wi-Fi pour les mises à jour</span><strong id="updWifiName">—</strong></div><div class="media-actions" hidden><input class="inline-select" id="updSsid" placeholder="Nom du partage de connexion" maxlength="32" autocomplete="off" aria-label="Nom du Wi-Fi des mises à jour"><input class="inline-select" id="updPass" type="password" placeholder="Mot de passe" maxlength="63" autocomplete="new-password" aria-label="Mot de passe du Wi-Fi des mises à jour"><button class="plain" id="saveUpdWifi" disabled>Enregistrer</button></div><div class="media-options"><span>Installer un fichier</span><label><select class="inline-select" id="otaTarget" aria-label="Type de fichier"><option value="firmware">firmware.bin</option><option value="filesystem">littlefs.bin (interface)</option></select></label></div><div class="media-actions"><label class="plain file-label" id="otaLabel" data-disabled="true">Choisir un fichier .bin<input id="otaFile" type="file" accept=".bin,application/octet-stream" disabled aria-label="Fichier de mise à jour"></label></div></section>
+<p class="notice">L’aperçu utilise l’écran de votre téléphone : la luminosité et le rendu physique pourront différer. Sur route ouverte, utilisez le mode « Écran éteint ».</p>
+</main><footer class="footer"><span><span class="mstripes" aria-hidden="true"><i></i><i></i><i></i></span>AB STUDIO / 2.0.0</span><button class="plain" id="helpButton">Guide de l’application</button></footer></div>
+<button id="exitFullscreen" class="fullscreen-exit" hidden>Fermer l’aperçu ✕</button><div class="fullscreen-note" id="fullscreenNote" hidden>AB Studio · aperçu local 480 × 480</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="installDialog"><h2>Votre application AB Studio</h2>
+<h3>Installer sur le téléphone</h3><ol><li>Rejoignez le Wi-Fi de l’emblème (BMW_Shadow) avec son mot de passe.</li><li>Ouvrez <strong>http://192.168.4.1</strong>.</li><li><strong>iPhone</strong> : dans Safari, bouton Partager puis « Sur l’écran d’accueil ».<br><strong>Android</strong> : dans Chrome, menu ⋮ puis « Ajouter à l’écran d’accueil ».</li></ol>
+<p>L’application est hébergée par l’écran lui-même : elle s’ouvre quand le téléphone est connecté au Wi-Fi de l’emblème. Le téléphone peut indiquer « pas d’accès Internet », c’est normal.</p>
+<h3>Utilisation</h3><p>Chaque changement de mode, de luminosité ou de vitesse est envoyé à l’écran en direct. Pour une image personnelle : choisissez-la, réglez le cadrage, puis touchez « Envoyer à l’écran ». Sur route ouverte, choisissez « Écran éteint ».</p>
+<h3>Mises à jour</h3><p>« Rechercher une mise à jour » : le téléphone vérifie sur le serveur s’il existe une nouvelle version, la télécharge avec ses données mobiles (4G/5G) puis l’envoie à l’écran par son Wi-Fi. Gardez les données mobiles activées. Vous pouvez aussi installer un fichier firmware.bin ou littlefs.bin depuis ce téléphone. L’écran redémarre ensuite : reconnectez-vous après une vingtaine de secondes. En cas de problème, la page http://192.168.4.1/recovery permet toujours de réinstaller.</p>
+<button class="primary" id="closeHelp">C’est compris</button></dialog>
+<script>
+/* AB Studio Android : fournit navigator.bluetooth (comme Bluefy) à partir du module natif window.E87Gatt,
+   pour que la page de l'écran et ble-transport.js tournent sans changement. Fournit aussi E87Download. */
+(function () {
+  'use strict';
+  const native = window.E87Gatt;
+  if (!native) return;
+  let seq = 0;
+  const waits = new Map(), chars = new Map();
+  let current = null;
+
+  window.e87GattReply = (id, r) => {
+    const w = waits.get(id);
+    if (!w) return;
+    waits.delete(id);
+    if (r.ok) w.resolve(r.data);
+    else { const e = new Error(r.error || 'Erreur Bluetooth.'); if (r.name) e.name = r.name; w.reject(e); }
+  };
+  window.e87GattEvent = e => {
+    if (e.type === 'notify') {
+      const c = chars.get(String(e.chr).toLowerCase());
+      if (c) { c.value = new DataView(unb64(e.data).buffer); c.dispatchEvent(new Event('characteristicvaluechanged')); }
+    } else if (e.type === 'lost' && current) {
+      const d = current;
+      d.gatt.connected = false;
+      d.dispatchEvent(new Event('gattserverdisconnected'));
+    }
+  };
+  const call = (op, args) => new Promise((resolve, reject) => {
+    const id = String(++seq);
+    waits.set(id, { resolve, reject });
+    native.request(JSON.stringify(Object.assign({ id, op }, args || {})));
+  });
+  function b64(bytes) {
+    let s = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(s);
+  }
+  function unb64(s) {
+    const bin = atob(s || ''), u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
+  const bytesOf = buf => buf instanceof ArrayBuffer ? new Uint8Array(buf) : new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength);
+
+  class Characteristic extends EventTarget {
+    constructor(svc, uuid) { super(); this.svc = svc; this.uuid = uuid; this.value = null; }
+    async readValue() { this.value = new DataView(unb64(await call('read', { svc: this.svc, chr: this.uuid })).buffer); return this.value; }
+    writeValueWithResponse(buf) { return call('write', { svc: this.svc, chr: this.uuid, data: b64(bytesOf(buf)), response: true }); }
+    writeValueWithoutResponse(buf) { return call('write', { svc: this.svc, chr: this.uuid, data: b64(bytesOf(buf)), response: false }); }
+    writeValue(buf) { return this.writeValueWithResponse(buf); }
+    async startNotifications() { await call('notify', { svc: this.svc, chr: this.uuid }); return this; }
+  }
+  class Device extends EventTarget {
+    constructor(info) {
+      super();
+      this.id = info.address; this.name = info.name;
+      const dev = this;
+      this.gatt = {
+        connected: false, device: dev,
+        async connect() { await call('connect', { address: dev.id }); current = dev; chars.clear(); this.connected = true; return this; },
+        disconnect() { this.connected = false; chars.clear(); call('disconnect').catch(() => {}); },
+        async getPrimaryService(svc) {
+          svc = svc.toLowerCase();
+          return {
+            uuid: svc,
+            async getCharacteristic(uuid) {
+              uuid = uuid.toLowerCase();
+              if (!await call('has', { svc, chr: uuid })) { const e = new Error('Fonction Bluetooth absente.'); e.name = 'NotFoundError'; throw e; }
+              const c = new Characteristic(svc, uuid);
+              chars.set(uuid, c);
+              return c;
+            }
+          };
+        }
+      };
+    }
+  }
+  Object.defineProperty(navigator, 'bluetooth', {
+    configurable: true,
+    value: { async requestDevice() { return new Device(await call('scan')); } }
+  });
+  /* Téléchargement des mises à jour par l'appli (la page n'a pas accès à Internet). */
+  window.E87Download = async url => unb64(await call('download', { url })).buffer;
+  /* Nouvelle page de l'appli (manifest.app) : vérifiée puis affichée au prochain lancement. */
+  window.E87App = { installPage: app => call('page', { app }) };
+})();
+
+</script>
+<script>
+/* Liaison Bluetooth de la page de l'écran quand elle est ouverte hors de l'écran (Bluefy, Chrome Android).
+   La page (e87-emblem/data/index.html) utilise window.E87Ble à la place de ses requêtes HTTP.
+   Protocole : e87-emblem/src/ble_link.h (état, commandes), ble_link.cpp (INFO), ble_ota.h (fichiers). */
+(function () {
+  'use strict';
+  const SERVICE = '87e00001-4b4d-4e57-8a10-0b1e87000001';
+  const COMMAND = '87e00002-4b4d-4e57-8a10-0b1e87000001';
+  const STATE = '87e00003-4b4d-4e57-8a10-0b1e87000001';
+  const OTA = '87e00004-4b4d-4e57-8a10-0b1e87000001';   // fichiers + état complet en JSON (0.4.6 et plus)
+  const MODES = ['bmw', 'm', 'radar', 'eyes', 'off', 'image'];
+  const OTA_ERRORS = {
+    4: 'Envoi annulé.', 10: 'L’écran est déjà en train de se mettre à jour.', 11: 'Fichier trop gros pour l’écran.',
+    12: 'L’écran n’a pas pu préparer sa mémoire.', 13: 'Paquets reçus dans le désordre : réessayez.',
+    14: 'Envoi trop rapide pour l’écran : réessayez.', 15: 'Écriture en mémoire impossible.',
+    16: 'Fichier abîmé pendant l’envoi : réessayez.', 17: 'Installation refusée par l’écran.',
+    18: 'Envoi interrompu trop longtemps.', 19: 'Ce fichier n’est pas du bon type.'
+  };
+
+  let device = null, cmd = null, stateChar = null, ota = null;
+  let packet = null, info = null, sequence = 0, pending = null, listeners = [];
+  const pause = ms => new Promise(r => setTimeout(r, ms));
+  const changed = () => listeners.forEach(fn => { try { fn(); } catch (_) { /* page */ } });
+
+  function parseState(v) {
+    if (!v || v.byteLength !== 20 || v.getUint8(0) !== 0xA2) throw new Error('Protocole Bluetooth incompatible.');
+    return {
+      brightness: v.getUint8(3), revision: v.getUint32(4, true), requestId: v.getUint16(12, true),
+      result: v.getUint8(14), legacyMode: MODES[v.getUint8(2)] || 'bmw', speed10: v.getUint8(15) >> 1, sd: !!(v.getUint8(15) & 1)
+    };
+  }
+  /* [0xB9, 2, JSON] (lecture) ou [0xBA, JSON] (notification) ; [0xB9, 1, version] avant la 0.4.6. */
+  function parseInfo(v) {
+    if (!v || v.byteLength < 3) return null;
+    const bytes = new Uint8Array(v.buffer, v.byteOffset, v.byteLength), text = s => new TextDecoder().decode(bytes.subarray(s));
+    try {
+      if (bytes[0] === 0xBA) return JSON.parse(text(1));
+      if (bytes[0] === 0xB9 && bytes[1] === 2) return JSON.parse(text(2));
+      if (bytes[0] === 0xB9 && bytes[1] === 1) return { fw: text(2), legacy: true };
+    } catch (_) { /* paquet tronqué */ }
+    return null;
+  }
+  function onState(e) {
+    let p;
+    try { p = parseState(e.target.value); } catch (_) { return; }
+    packet = p;
+    if (pending && p.requestId === pending.id) {
+      const w = pending; pending = null; clearTimeout(w.timer);
+      if (p.result === 0) w.resolve(); else w.reject(new Error(p.result === 2 ? 'Réglage modifié ailleurs : réessayez.' : 'Réglage refusé par l’écran.'));
+    }
+    changed();
+  }
+  function onLost() { close(); changed(); }
+
+  function close() {
+    const d = device;
+    device = cmd = stateChar = ota = null;
+    packet = info = null;
+    if (pending) { const w = pending; pending = null; clearTimeout(w.timer); w.reject(new Error('Liaison Bluetooth coupée.')); }
+    if (otaWaiter) { const w = otaWaiter; otaWaiter = null; w(18, 0); }
+    if (d) { d.removeEventListener('gattserverdisconnected', onLost); try { if (d.gatt.connected) d.gatt.disconnect(); } catch (_) { /* déjà coupé */ } }
+  }
+
+  async function connect() {
+    if (!navigator.bluetooth) throw new Error('Ce navigateur ne gère pas le Bluetooth. Sur iPhone : ouvrez cette page dans Bluefy, ou utilisez le Wi-Fi BMW_Shadow.');
+    close();
+    let target;
+    try { target = await navigator.bluetooth.requestDevice({ filters: [{ services: [SERVICE] }] }); }
+    catch (e) { throw new Error(e && e.name === 'NotFoundError' ? 'Aucun écran choisi.' : 'Recherche Bluetooth impossible.'); }
+    try {
+      device = target;
+      target.addEventListener('gattserverdisconnected', onLost);
+      const gatt = await target.gatt.connect();
+      const svc = await gatt.getPrimaryService(SERVICE);
+      const c = await svc.getCharacteristic(COMMAND), st = await svc.getCharacteristic(STATE);
+      let first = null;   // lecture chiffrée : l'iPhone demande le code d'appairage la première fois
+      for (let i = 0; !first; i++) {
+        try { first = await st.readValue(); }
+        catch (e) { if (i >= 20 || !gatt.connected) throw new Error('Appairage refusé ou annulé.'); await pause(1500); }   // le temps de taper le code
+      }
+      packet = parseState(first);
+      st.addEventListener('characteristicvaluechanged', onState);
+      await st.startNotifications();
+      try {
+        const o = await svc.getCharacteristic(OTA);
+        info = parseInfo(await o.readValue());
+        o.addEventListener('characteristicvaluechanged', onOta);
+        await o.startNotifications();
+        ota = o;
+      } catch (_) { ota = null; info = null; /* firmware antérieur à 0.4.0 */ }
+      cmd = c; stateChar = st;
+      changed();
+    } catch (e) { close(); throw e; }
+  }
+
+  function status() {
+    if (!cmd || !packet) throw new Error('Écran non connecté en Bluetooth.');
+    const i = info || {};
+    const mode = i.mode || packet.legacyMode;
+    const speed = typeof i.speed === 'number' ? i.speed : (packet.speed10 ? packet.speed10 / 10 : 1);
+    return {
+      protocol: 1, firmware: i.fw || 'ancienne', transport: 'ble',
+      display: { width: 480, height: 480, ready: packet.result !== 4 && i.ready !== 0 },
+      state: { mode, brightness: packet.brightness, speed, revision: packet.revision },
+      media: { sd: i.sd !== undefined ? !!i.sd : packet.sd, customImage: !!i.img },
+      update: { server: false, state: 'idle', message: '', progress: 0, available: '', wifi: '' }
+    };
+  }
+
+  function setState(p) {
+    return new Promise((resolve, reject) => {
+      if (!cmd || !packet) return reject(new Error('Écran non connecté en Bluetooth.'));
+      if (pending) return reject(new Error('Un réglage est déjà en cours.'));
+      const cur = status().state;
+      const mode = MODES.indexOf(p.mode !== undefined ? p.mode : cur.mode);
+      const b = p.brightness !== undefined ? p.brightness : cur.brightness;
+      const sp = p.speed !== undefined ? p.speed : cur.speed;
+      if (mode < 0) return reject(new Error('Mode inconnu.'));
+      if (mode > 3 && (!info || info.legacy)) return reject(new Error('Mettez d’abord l’écran à jour (Mises à jour) pour utiliser ce mode en Bluetooth.'));
+      sequence = sequence % 65535 + 1;
+      const v = new DataView(new ArrayBuffer(12));
+      [0xA1, 1, 7, mode, b, Math.max(1, Math.min(100, Math.round(sp * 10)))].forEach((x, i) => v.setUint8(i, x));
+      v.setUint16(6, sequence, true);
+      v.setUint32(8, packet.revision, true);
+      const timer = setTimeout(() => { if (pending) { pending = null; reject(new Error('L’écran n’a pas confirmé.')); } }, 8000);
+      pending = { id: sequence, timer, resolve: () => resolve(status()), reject };
+      const w = cmd.writeValueWithResponse ? cmd.writeValueWithResponse(v.buffer) : cmd.writeValue(v.buffer);
+      w.catch(() => { if (pending && pending.id === sequence) { clearTimeout(timer); pending = null; reject(new Error('Envoi Bluetooth refusé.')); } });
+    });
+  }
+
+  // ---------- Fichiers (mise à jour) ----------
+  let otaWaiter = null, acked = 0, mtu = 23, failed = 0;
+  function onOta(e) {
+    const v = e.target.value;
+    if (v.byteLength && v.getUint8(0) === 0xBA) { const i = parseInfo(v); if (i) { info = i; changed(); } return; }
+    if (v.byteLength < 8 || v.getUint8(0) !== 0xB1) return;
+    const code = v.getUint8(1), written = v.getUint32(2, true);
+    mtu = v.getUint16(6, true) || mtu;
+    if (code === 0) acked = written;
+    if (code >= 4) failed = code;
+    if (otaWaiter && (code !== 0 || otaWaiter.progress)) { const w = otaWaiter; otaWaiter = null; w(code, written); }
+  }
+  function otaWait(ms, progress) {
+    return new Promise((resolve, reject) => {
+      const t = setTimeout(() => { otaWaiter = null; reject(new Error('L’écran ne répond plus.')); }, ms);
+      otaWaiter = code => { clearTimeout(t); resolve(code); };
+      otaWaiter.progress = progress;
+    });
+  }
+  const otaErr = c => new Error(OTA_ERRORS[c] || 'Refus de l’écran (' + c + ').');
+  const fast = buf => ota.writeValueWithoutResponse ? ota.writeValueWithoutResponse(buf) : ota.writeValue(buf);
+  const safe = buf => ota.writeValueWithResponse ? ota.writeValueWithResponse(buf) : ota.writeValue(buf);
+
+  /* target : 'firmware' | 'filesystem' ; data : Uint8Array ; sha : Uint8Array(32). Résout false si déjà identique. */
+  async function sendFile(target, data, sha, onProgress) {
+    if (!ota) throw new Error(cmd ? 'Mettez d’abord l’écran à jour par le Wi-Fi BMW_Shadow : sa version ne reçoit pas de fichier en Bluetooth.' : 'Écran non connecté en Bluetooth.');
+    const start = new Uint8Array(38);
+    start[0] = 0xB0; start[1] = target === 'filesystem' ? 1 : 0;
+    new DataView(start.buffer).setUint32(2, data.length, true); start.set(sha, 6);
+    failed = 0;
+    const ready = otaWait(15000);
+    await safe(start);
+    const first = await ready;
+    if (first === 3) return false;
+    if (first !== 1) throw otaErr(first);
+    const chunk = Math.max(20, Math.min(mtu - 3, 512) - 5);
+    acked = 0;
+    let sent = 0, shown = 0;
+    try {
+      while (sent < data.length) {
+        if (failed) throw otaErr(failed);
+        while (sent - acked >= 16384) { const c = await otaWait(15000, true); if (c !== 0) throw otaErr(c); }
+        const n = Math.min(chunk, data.length - sent);
+        const pkt = new Uint8Array(5 + n);
+        pkt[0] = 0xB2; new DataView(pkt.buffer).setUint32(1, sent, true);
+        pkt.set(data.subarray(sent, sent + n), 5);
+        await fast(pkt);
+        sent += n;
+        if (onProgress && Date.now() - shown > 250) { shown = Date.now(); onProgress(sent / data.length); }
+      }
+      while (acked < data.length) { const c = await otaWait(15000, true); if (c !== 0) throw otaErr(c); }
+      const done = otaWait(20000);
+      await safe(new Uint8Array([0xB3]));
+      const end = await done;
+      if (end !== 2) throw otaErr(end);
+      return true;
+    } catch (e) {
+      try { if (ota) await safe(new Uint8Array([0xB4])); } catch (_) { /* liaison coupée */ }
+      throw e;
+    }
+  }
+
+  window.E87Ble = {
+    available: !!navigator.bluetooth,
+    connect, status, setState, sendFile,
+    connected: () => !!(cmd && packet),
+    disconnect() { close(); changed(); },
+    onChange(fn) { listeners.push(fn); }
+  };
+})();
+
+</script>
+<script src="renderers.js"></script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),KEY='e87.studio.v2';
+const modes={bmw:{name:'BMW Classique',description:'Un logo fixe et intemporel.'},m:{name:'M Performance',description:'Les couleurs M en mouvement.'},radar:{name:'Radar',description:'Un balayage à votre rythme.'},eyes:{name:'Regard',description:'Une expression qui vous ressemble.'},off:{name:'Écran éteint',description:'Noir complet. À utiliser sur route ouverte.'},custom:{name:'Mon image',description:'Votre image dans un cadran circulaire.'}};
+const FIXED=['bmw','custom','off'],BUSY_STATES=['connecting','checking','downloading'];
+const presetSpeeds=[.5,1,2],defaults={mode:'bmw',brightness:70,speed:1,speedChoice:'preset',customSpeed:1.5,fit:'contain'};
+let settings={...defaults},paused=matchMedia('(prefers-reduced-motion: reduce)').matches,animTime=1.4,lastTime=0,lastDraw=0,toastTimer,image=null,imageObjectUrl=null,mediaBusy=false;
+let device=null,adopted=false,deviceBusy=false,imageSynced=false,syncTimer=null,syncing=false,pendingSync=false,updatePoll=null;
+
+/* ---------- Liaison avec l'écran (HTTP, même origine) ---------- */
+function request(method,url,body,opts={}){const timeout=opts.timeout||8000,onProgress=opts.onProgress;return new Promise((resolve,reject)=>{const x=new XMLHttpRequest();x.open(method,url);x.timeout=timeout;
+ if(onProgress&&x.upload)x.upload.onprogress=e=>{if(e.lengthComputable)onProgress(e.loaded/e.total);};
+ x.onload=()=>{let data=null;try{data=x.responseText?JSON.parse(x.responseText):null;}catch(_){}if(x.status>=200&&x.status<300)resolve(data);else{const err=new Error((data&&data.error)||('Erreur '+x.status+' de l’écran.'));err.status=x.status;err.data=data;reject(err);}};
+ x.onerror=()=>reject(new Error('Écran injoignable. Vérifiez le Wi-Fi de l’emblème.'));x.ontimeout=()=>reject(new Error('L’écran ne répond pas.'));
+ if(body instanceof FormData)x.send(body);else if(body!==undefined&&body!==null){x.setRequestHeader('Content-Type','application/json');x.send(JSON.stringify(body));}else x.send();});}
+function formData(blob,name){const f=new FormData();f.append('file',blob,name);return f;}
+/* Hors de l'écran (Bluefy, Chrome Android) : liaison Bluetooth, voir ble-transport.js. */
+const BLE=window.E87Ble||null;
+const bleOnly=()=>Promise.reject(new Error('Disponible en Wi-Fi BMW_Shadow uniquement.'));
+async function sha256Hex(bytes){const d=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));return Array.from(d,b=>b.toString(16).padStart(2,'0')).join('');}
+const hexBytes=h=>new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+/* Installe une partie (firmware / interface) déjà vérifiée ; l'écran contrôle aussi l'empreinte. */
+function installPart(target,buf,sha,onProgress){if(BLE)return BLE.sendFile(target,new Uint8Array(buf),hexBytes(sha),onProgress);
+ return request('POST','/api/ota/'+target+'?sha256='+encodeURIComponent(sha)+(target==='filesystem'?'&restart=0':''),formData(new Blob([buf],{type:'application/octet-stream'}),target+'.bin'),{timeout:300000,onProgress});}
+const api=BLE?{
+ status:async()=>BLE.status(),
+ setState:p=>BLE.setState(p),
+ uploadImage:()=>Promise.reject(new Error('L’envoi de l’image se fait par le Wi-Fi BMW_Shadow.')),
+ ota:async(target,file,onProgress)=>{const buf=await file.arrayBuffer();if(target==='filesystem'&&(buf.byteLength<16||new TextDecoder().decode(new Uint8Array(buf,8,8))!=='littlefs'))throw new Error('Ce fichier n’est pas une image d’interface (littlefs.bin).');const ok=await installPart(target,buf,await sha256Hex(buf),onProgress);return{message:ok===false?'Déjà installé sur l’écran.':target==='firmware'?'Firmware installé. L’écran redémarre.':'Interface installée.'};},
+ updateStatus:async()=>BLE.status().update,updateCheck:bleOnly,updateWifi:bleOnly
+}:{
+ status:()=>request('GET','/api/status',null,{timeout:4000}),
+ setState:p=>request('POST','/api/state',p),
+ uploadImage:(bytes,onProgress)=>request('POST','/api/media',formData(new Blob([bytes],{type:'application/octet-stream'}),'custom.rgb565'),{timeout:90000,onProgress}),
+ ota:(target,file,onProgress)=>request('POST','/api/ota/'+target,formData(file,file.name),{timeout:300000,onProgress}),
+ updateStatus:()=>request('GET','/api/update',null,{timeout:4000}),
+ updateCheck:()=>request('POST','/api/update/check',{}),
+ updateWifi:(ssid,password)=>request('PUT','/api/update/wifi',{ssid,password})
+};
+
+/* ---------- Réglages locaux ---------- */
+const screen=$('screen'),ctx=screen.getContext('2d',{alpha:false});
+const round2=v=>Math.round(v*100)/100;
+function validSpeed(value){return typeof value==='number'&&Number.isFinite(value)&&value>=.1&&value<=10&&Math.abs(value*100-Math.round(value*100))<1e-8;}
+function formatSpeed(value){return value.toLocaleString('fr-FR',{useGrouping:false,maximumFractionDigits:2});}
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Object.prototype.hasOwnProperty.call(modes,s.mode)&&Number.isInteger(s.brightness)&&s.brightness>=0&&s.brightness<=100&&validSpeed(s.speed)&&['contain','cover'].includes(s.fit)){const custom=s.speedChoice==='custom'||!presetSpeeds.includes(s.speed);settings={mode:s.mode,brightness:s.brightness,speed:s.speed,speedChoice:custom?'custom':'preset',customSpeed:custom?s.speed:validSpeed(s.customSpeed)?s.customSpeed:defaults.customSpeed,fit:s.fit};}}catch(_){}
+function notify(text,error=false){clearTimeout(toastTimer);$('toast').textContent=text;$('toast').classList.toggle('error',error);$('toast').hidden=false;toastTimer=setTimeout(()=>{$('toast').hidden=true;},4500);}
+let storageWarningShown=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(settings));}catch(_){if(!storageWarningShown){notify('Le stockage du téléphone est indisponible. Vos choix resteront actifs pour cette session.',true);storageWarningShown=true;}}}
+
+/* ---------- Interface ---------- */
+function ui(){
+ $('modeName').textContent=modes[settings.mode].name;$('modeDescription').textContent=modes[settings.mode].description;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===settings.mode)));
+ $('brightness').value=settings.brightness;$('brightnessValue').textContent=settings.brightness+' %';
+ $('speedValue').textContent=formatSpeed(settings.speed)+' ×';
+ const fixed=FIXED.includes(settings.mode);
+ document.querySelectorAll('[data-speed]').forEach(b=>{b.disabled=fixed;b.setAttribute('aria-pressed',String(settings.speedChoice==='preset'&&Number(b.dataset.speed)===settings.speed));});
+ $('customSpeed').disabled=fixed;$('customSpeedBox').setAttribute('data-active',String(settings.speedChoice==='custom'));$('customSpeedBox').setAttribute('data-disabled',String(fixed));
+ if(document.activeElement!==$('customSpeed'))$('customSpeed').value=formatSpeed(settings.customSpeed);
+ $('speedHint').textContent=fixed?'Ce visuel est fixe. Choisissez une animation pour régler sa vitesse.':'Personnalisée : de 0,1 à 10 ×, par exemple 1,25.';
+ $('fit').value=settings.fit;
+ $('pauseButton').textContent=paused?'Animer':'Pause';$('pauseButton').setAttribute('aria-pressed',String(paused));
+ $('customMode').hidden=!image;$('removeMedia').hidden=!image;$('mediaOptions').hidden=!image;$('mediaInput').disabled=mediaBusy;
+ screen.setAttribute('aria-label',modes[settings.mode].name+', luminosité '+settings.brightness+' pour cent');deviceUI();draw();
+}
+function deviceUI(){
+ const c=!!device;
+ $('connectionText').textContent=c?'CONNECTÉ':'DÉCONNECTÉ';$('connectionBadge').setAttribute('data-connected',String(c));$('connectionBadge').setAttribute('aria-label',c?'Écran connecté':'Écran déconnecté');
+ $('deviceBadge').textContent=c?(BLE?'CONNECTÉ · BLUETOOTH':'CONNECTÉ · WI-FI'):'NON CONNECTÉ';if(BLE){$('bleActions').hidden=false;$('bleConnect').hidden=c;$('bleDisconnect').hidden=!c;$('bleConnect').disabled=deviceBusy;}
+ if(c){const st=device.state,name=st.mode==='image'?'Mon image':((modes[st.mode]&&modes[st.mode].name)||st.mode);
+  $('deviceStatus').textContent='Écran : '+name+' · '+st.brightness+' % · '+formatSpeed(round2(Number(st.speed)))+' ×';
+  $('deviceHint').textContent=device.display&&device.display.ready?'Vos changements sont appliqués en direct.':'Firmware connecté. L’affichage physique arrivera avec le pilote de l’écran.';}
+ else{$('deviceStatus').textContent=BLE?'Touchez « Connexion Bluetooth » pour relier votre écran.':'Rejoignez le Wi-Fi de l’emblème puis ouvrez http://192.168.4.1.';$('deviceHint').textContent='Vous pouvez préparer vos réglages dès maintenant : ils seront appliqués à la connexion.';}
+ const sd=c&&device.media&&device.media.sd;
+ $('sendImage').hidden=!image;$('sendImage').disabled=!c||deviceBusy||!image||!sd;
+ if(image&&c&&!sd)$('mediaStatus').textContent='La microSD de l’écran est indisponible : envoi impossible pour le moment.';
+ updateUI();
+}
+function updateUI(){
+ const c=!!device,u=c?device.update:null,running=!!(u&&BUSY_STATES.includes(u.state));
+ $('fwVersion').textContent=c?device.firmware:'—';$('srvVersion').textContent=(u&&u.available)||'—';
+ $('checkUpdate').disabled=!c||deviceBusy||running;
+ $('otaFile').disabled=!c||deviceBusy||running;$('otaLabel').setAttribute('data-disabled',String(!c||deviceBusy||running));$('otaTarget').disabled=!c||deviceBusy||running;
+ $('updateHint').textContent=!c?'Connectez-vous à l’écran pour gérer ses mises à jour.':running?(u.message||'Mise à jour en cours…'):'Appuyez sur « Rechercher une mise à jour » : le téléphone télécharge la nouvelle version et l’installe.';
+ $('updWifiName').textContent=(u&&u.wifi)||'non réglé';$('saveUpdWifi').disabled=!c||deviceBusy||running;
+ if(running&&u.state==='downloading')setProgress('updateProgress',(u.progress||0)/100);else if(!deviceBusy)setProgress('updateProgress',null);
+}
+function setProgress(id,value){const p=$(id);if(value===null){p.hidden=true;return;}p.hidden=false;p.value=value;}
+
+/* ---------- Synchronisation ---------- */
+function deviceMode(){return settings.mode==='custom'?'image':settings.mode;}
+function adoptDevice(s){const st=s.state,patch={};
+ if(Number.isInteger(st.brightness))patch.brightness=st.brightness;
+ const sp=round2(Number(st.speed));if(validSpeed(sp)){patch.speed=sp;patch.speedChoice=presetSpeeds.includes(sp)?'preset':'custom';if(patch.speedChoice==='custom')patch.customSpeed=sp;}
+ if(st.mode==='image'){if(image){patch.mode='custom';imageSynced=true;}}else if(modes[st.mode]&&st.mode!=='custom')patch.mode=st.mode;
+ if(patch.mode&&patch.mode!==settings.mode)animTime=1.4;
+ settings={...settings,...patch};save();ui();
+ notify('Écran connecté. Ses réglages actuels sont chargés.');}
+async function poll(){if(document.hidden||deviceBusy)return;try{const s=await api.status();const first=!device;device=s;if(first&&!adopted){adopted=true;offered=false;adoptDevice(s);setTimeout(()=>offerUpdate(false),1500);}else deviceUI();}catch(_){if(device)notify('Liaison avec l’écran perdue. Vos réglages restent sur ce téléphone.',true);device=null;adopted=false;deviceUI();}}
+function scheduleSync(){if(!device)return;clearTimeout(syncTimer);syncTimer=setTimeout(sync,200);}
+async function sync(){if(!device)return;if(syncing){pendingSync=true;return;}syncing=true;
+ try{const p={brightness:settings.brightness,speed:settings.speed};if(settings.mode!=='custom'||(imageSynced&&device.media&&device.media.customImage))p.mode=deviceMode();device=await api.setState(p);deviceUI();}
+ catch(e){notify(e.message,true);}finally{syncing=false;if(pendingSync){pendingSync=false;sync();}}}
+function change(patch){if(patch.mode==='custom'&&!image)return;if(patch.mode&&patch.mode!==settings.mode)animTime=1.4;settings={...settings,...patch};save();ui();if('mode' in patch||'brightness' in patch||'speed' in patch)scheduleSync();}
+
+/* ---------- Dessin ---------- */
+function draw(){if(!ctx)return;
+ if(settings.mode==='custom'&&image){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,480,480);ctx.beginPath();ctx.arc(240,240,240,0,Math.PI*2);ctx.clip();const scale=settings.fit==='cover'?Math.max(480/image.naturalWidth,480/image.naturalHeight):Math.min(480/image.naturalWidth,480/image.naturalHeight),w=image.naturalWidth*scale,h=image.naturalHeight*scale;ctx.drawImage(image,(480-w)/2,(480-h)/2,w,h);ctx.fillStyle='rgba(0,0,0,'+(1-settings.brightness/100)+')';ctx.fillRect(0,0,480,480);ctx.restore();return;}
+ window.EmblemRenderer.draw(ctx,480,settings.mode,animTime,settings.brightness);}
+function tick(time){const delta=lastTime?Math.min(.12,(time-lastTime)/1000):0;lastTime=time;if(!paused&&!document.hidden)animTime+=delta*settings.speed;if(!document.hidden&&time-lastDraw>=1000/30){if(!FIXED.includes(settings.mode)&&!paused)draw();lastDraw=time;}requestAnimationFrame(tick);}
+function download(blob,name){if(window.AndroidBridge&&AndroidBridge.exportFile){const fr=new FileReader();fr.onload=()=>AndroidBridge.exportFile(String(fr.result).split(',')[1],name,blob.type||'application/octet-stream');fr.readAsDataURL(blob);return;}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);}
+function rawFrame(){const previous=settings.brightness;let data;try{settings.brightness=100;draw();data=ctx.getImageData(0,0,480,480).data;}finally{settings.brightness=previous;draw();}const bytes=new Uint8Array(480*480*2);for(let p=0;p<480*480;p++){const value=((data[p*4]&248)<<8)|((data[p*4+1]&252)<<3)|(data[p*4+2]>>3);bytes[p*2]=value&255;bytes[p*2+1]=value>>8;}return bytes;}
+
+/* ---------- Image personnelle ---------- */
+function database(){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(new Error('Stockage des images indisponible.'));return;}const request=indexedDB.open('e87-studio-media',1);request.onupgradeneeded=()=>request.result.createObjectStore('images');request.onerror=()=>reject(request.error);request.onsuccess=()=>resolve(request.result);});}
+async function storeImage(file){const db=await database();try{await new Promise((resolve,reject)=>{const tx=db.transaction('images','readwrite');const store=tx.objectStore('images');if(file)store.put(file,'selected');else store.delete('selected');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Écriture annulée.'));});}finally{db.close();}}
+async function loadStoredImage(){const db=await database();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('images','readonly'),r=tx.objectStore('images').get('selected');r.onsuccess=()=>resolve(r.result||null);r.onerror=()=>reject(r.error);});}finally{db.close();}}
+async function decodeImage(file){const url=URL.createObjectURL(file),candidate=new Image();try{await new Promise((resolve,reject)=>{candidate.onload=resolve;candidate.onerror=()=>reject(new Error('Cette image ne peut pas être lue.'));candidate.src=url;});if(!candidate.naturalWidth||!candidate.naturalHeight)throw new Error('Image vide.');if(imageObjectUrl)URL.revokeObjectURL(imageObjectUrl);imageObjectUrl=url;image=candidate;$('mediaName').textContent=(file.name||'Mon image').slice(0,70);}catch(e){URL.revokeObjectURL(url);throw e;}}
+async function importImage(file){if(!file||mediaBusy)return;if(!['image/png','image/jpeg','image/webp'].includes(file.type)||!file.size||file.size>10*1024*1024){notify('Choisissez une image PNG, JPEG ou WebP de 10 Mo maximum.',true);return;}mediaBusy=true;ui();try{await decodeImage(file);imageSynced=false;change({mode:'custom'});try{await storeImage(file);$('mediaStatus').textContent='✓ Image conservée sur ce téléphone. Touchez « Envoyer à l’écran » pour l’afficher.';}catch(_){$('mediaStatus').textContent='Image visible pour cette session ; le navigateur a refusé sa sauvegarde.';}notify('Image chargée. Ajustez son cadrage.');}catch(e){notify(e.message,true);}finally{mediaBusy=false;$('mediaInput').value='';ui();}}
+async function sendImage(){if(!device||deviceBusy||!image)return;if(settings.mode!=='custom')change({mode:'custom'});deviceBusy=true;deviceUI();
+ try{const bytes=rawFrame();await api.uploadImage(bytes,p=>setProgress('mediaProgress',p));imageSynced=true;device=await api.setState({mode:'image',brightness:settings.brightness});$('mediaStatus').textContent='✓ Image enregistrée sur la microSD de l’écran.';notify('Image envoyée et affichée sur l’écran.');}
+ catch(e){notify(e.message,true);}finally{deviceBusy=false;setProgress('mediaProgress',null);deviceUI();}}
+
+/* ---------- Mises à jour ---------- */
+const MANIFEST='https://sanjai02111-sketch.github.io/ab-studio/maj/manifest.json';
+const NO_NET='Le téléphone n’a pas accès à Internet. Activez les données mobiles (4G/5G), puis réessayez.';
+function fetchBin(url,onProgress){if(window.E87Download)return window.E87Download(url).catch(e=>{throw new Error(e.name==='NetworkError'?NO_NET:e.message);});return new Promise((resolve,reject)=>{const x=new XMLHttpRequest();x.open('GET',url+(url.includes('?')?'&':'?')+'t='+Date.now());x.responseType='arraybuffer';x.timeout=180000;
+ x.onprogress=e=>{if(onProgress&&e.lengthComputable)onProgress(e.loaded/e.total);};
+ x.onload=()=>x.status===200?resolve(x.response):reject(new Error('Serveur de mises à jour indisponible ('+x.status+').'));x.onerror=x.ontimeout=()=>reject(new Error(NO_NET));x.send();});}
+function newerVersion(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false;}
+/* Version de cette page dans l'appli Android (remplacée à la publication) ; la page de l'écran et Bluefy l'ignorent. */
+const PAGE_VERSION='0.4.7';
+const partList=m=>(m.filesystem?[['filesystem',m.filesystem,'interface']]:[]).concat([['firmware',m.firmware,'programme']]);
+async function readManifest(){try{return JSON.parse(new TextDecoder().decode(await fetchBin(MANIFEST)));}catch(e){throw new Error(e.message===NO_NET?NO_NET:'Serveur de mises à jour illisible.');}}
+/* Mise à jour gardée sur le téléphone (Bluefy, appli Android) : téléchargée dès qu'il y a Internet,
+   installée plus tard, même sans réseau, quand l'écran est connecté. */
+function updDb(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('stockage'));const r=indexedDB.open('e87-maj',1);r.onupgradeneeded=()=>r.result.createObjectStore('maj');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function packGet(){try{const db=await updDb();try{return await new Promise((res,rej)=>{const q=db.transaction('maj').objectStore('maj').get('pack');q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error);});}finally{db.close();}}catch(_){return null;}}
+async function packPut(v){try{const db=await updDb();try{await new Promise((res,rej)=>{const tx=db.transaction('maj','readwrite');tx.objectStore('maj').put(v,'pack');tx.oncomplete=res;tx.onerror=()=>rej(tx.error);});}finally{db.close();}}catch(_){}}
+async function downloadPack(m,onProgress){const parts=[];const list=partList(m);
+ for(let i=0;i<list.length;i++){const[target,e,label]=list[i];const buf=await fetchBin(e.url,p=>onProgress&&onProgress(label,(i+p)/list.length));
+  if(buf.byteLength!==e.size||(window.crypto&&crypto.subtle&&await sha256Hex(buf)!==e.sha256))throw new Error('Fichier téléchargé abîmé : réessayez.');
+  parts.push({target,label,sha:e.sha256,buf});}
+ return{version:m.version,parts};}
+let pack=null,prefetching=null,offered=false;
+function prefetch(){if(!BLE||prefetching)return prefetching;prefetching=(async()=>{
+ try{const m=await readManifest();updateAppPage(m);
+  if(!m.firmware)return;pack=await packGet();if(pack&&pack.version===m.version)return;
+  const fresh=await downloadPack(m);pack=fresh;await packPut(fresh);}
+ catch(_){if(!pack)pack=await packGet();}
+ finally{prefetching=null;if(device&&!offered)offerUpdate(false);}})();return prefetching;}
+/* Appli Android : nouvelle version de la page téléchargée maintenant, affichée au prochain lancement. */
+function updateAppPage(m){if(!window.E87App||!m.app||PAGE_VERSION.startsWith('__')||!newerVersion(m.app.version,PAGE_VERSION))return;
+ window.E87App.installPage(m.app).then(()=>notify('L’application a été mise à jour : la nouvelle version s’affichera au prochain lancement.')).catch(()=>{});}
+async function installParts(version,parts){
+ for(const part of parts){$('updateHint').textContent='Installation sur l’écran ('+part.label+')…';
+  const ok=await installPart(part.target,part.buf,part.sha,p=>setProgress('updateProgress',p));
+  if(ok===false)continue;}
+ notify('Version '+version+' installée. L’écran redémarre : reconnectez-vous dans 20 s.');}
+/* À la connexion (manual=false) ou sur « Rechercher une mise à jour » (manual=true). */
+async function offerUpdate(manual){if(!device||deviceBusy)return;if(!manual&&offered)return;offered=true;
+ deviceBusy=true;deviceUI();
+ try{let version=null,parts=null;
+  if(BLE){if(manual){$('updateHint').textContent='Recherche sur le serveur…';try{const m=await readManifest();updateAppPage(m);if(m.firmware&&(!pack||pack.version!==m.version)&&newerVersion(m.version,device.firmware)){pack=await downloadPack(m,(l,p)=>{$('updateHint').textContent='Téléchargement ('+l+')…';setProgress('updateProgress',p);});await packPut(pack);}else if(!pack)pack=await packGet();if(m.version)$('srvVersion').textContent=m.version;}catch(e){if(!pack)pack=await packGet();if(!pack)throw e;}}
+   if(pack&&newerVersion(pack.version,device.firmware)){version=pack.version;parts=pack.parts;}}
+  else{let m;try{$('updateHint').textContent='Recherche sur le serveur…';m=await readManifest();}catch(e){if(manual)throw e;return;}
+   $('srvVersion').textContent=m.version||'—';if(device.update)device.update.available=m.version;
+   if(m.firmware&&newerVersion(m.version,device.firmware))version=m.version,parts=m;}
+  if(!version){if(manual)notify('L’écran est à jour ('+device.firmware+').');else offered=false;return;}
+  if(!confirm('Une mise à jour est disponible pour votre écran : version '+version+' (il a la '+device.firmware+').\n\nL’installer maintenant ? Environ 1 minute, puis l’écran redémarre.')){if(!manual)notify('Mise à jour reportée : touchez « Rechercher une mise à jour » quand vous voudrez.');return;}
+  if(!BLE)parts=(await downloadPack(parts,(l,p)=>{$('updateHint').textContent='Téléchargement ('+l+')…';setProgress('updateProgress',p);})).parts;
+  await installParts(version,parts);}
+ catch(e){notify(e.message,true);}
+ finally{deviceBusy=false;setProgress('updateProgress',null);deviceUI();}}
+function checkUpdate(){offerUpdate(true);}
+async function installFile(file){if(!file||!device||deviceBusy)return;const target=$('otaTarget').value,label=target==='firmware'?'le firmware':'l’interface';
+ if(!/\.bin$/i.test(file.name)){notify('Choisissez un fichier .bin.',true);$('otaFile').value='';return;}
+ if(!confirm('Installer « '+file.name+' » comme '+label+' ? L’écran redémarrera.')){$('otaFile').value='';return;}
+ deviceBusy=true;deviceUI();try{const r=await api.ota(target,file,p=>setProgress('updateProgress',p));notify((r&&r.message)||'Installé. L’écran redémarre : reconnectez-vous dans 20 s.');}
+ catch(e){notify(e.message,true);}finally{deviceBusy=false;setProgress('updateProgress',null);$('otaFile').value='';deviceUI();}}
+
+/* ---------- Événements ---------- */
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>change({mode:b.dataset.mode})));
+document.querySelectorAll('[data-speed]').forEach(b=>b.addEventListener('click',()=>change({speed:Number(b.dataset.speed),speedChoice:'preset'})));
+function readCustomSpeed(){const text=$('customSpeed').value.trim();if(!/^(?:\d+(?:[.,]\d{0,2})?|[.,]\d{1,2})$/.test(text))return null;const value=Number(text.replace(',','.'));return validSpeed(value)?value:null;}
+function applyCustomSpeed(){const value=readCustomSpeed();if(value!==null)change({speed:value,customSpeed:value,speedChoice:'custom'});return value!==null;}
+$('customSpeed').addEventListener('focus',applyCustomSpeed);$('customSpeed').addEventListener('input',applyCustomSpeed);
+$('customSpeed').addEventListener('blur',()=>{if(!applyCustomSpeed())notify('Saisissez une vitesse de 0,1 à 10 ×, avec deux décimales maximum.',true);$('customSpeed').value=formatSpeed(settings.customSpeed);});
+$('customSpeed').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('customSpeed').blur();}});
+$('brightness').addEventListener('input',e=>change({brightness:Number(e.target.value)}));
+$('fit').addEventListener('change',e=>{imageSynced=false;change({fit:e.target.value});if(image)$('mediaStatus').textContent='Cadrage modifié : touchez « Envoyer à l’écran » pour le mettre à jour.';});
+$('pauseButton').addEventListener('click',()=>{paused=!paused;ui();});
+function fullScreen(open){$('stage').classList.toggle('fullscreen',open);$('exitFullscreen').hidden=!open;$('fullscreenNote').hidden=!open;document.body.style.overflow=open?'hidden':'';}
+$('fullscreenButton').addEventListener('click',()=>fullScreen(true));$('exitFullscreen').addEventListener('click',()=>fullScreen(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')fullScreen(false);});
+$('captureButton').addEventListener('click',()=>{draw();screen.toBlob(blob=>{if(blob)download(blob,'ab-studio-'+settings.mode+'-480.png');else notify('Capture indisponible.',true);},'image/png');});
+$('mediaInput').addEventListener('change',e=>importImage(e.target.files[0]));
+$('sendImage').addEventListener('click',sendImage);
+$('removeMedia').addEventListener('click',async()=>{if(mediaBusy)return;mediaBusy=true;ui();try{await storeImage(null);if(imageObjectUrl)URL.revokeObjectURL(imageObjectUrl);imageObjectUrl=null;image=null;imageSynced=false;if(settings.mode==='custom')change({mode:'bmw'});$('mediaStatus').textContent='Image retirée du téléphone. Vous pouvez en choisir une autre.';}catch(_){notify('Suppression non confirmée par le stockage du téléphone.',true);}finally{mediaBusy=false;ui();}});
+$('exportRaw').addEventListener('click',()=>download(new Blob([rawFrame()],{type:'application/octet-stream'}),'custom.rgb565'));
+$('checkUpdate').addEventListener('click',checkUpdate);
+if(BLE){$('bleConnect').addEventListener('click',async()=>{if(deviceBusy)return;deviceBusy=true;deviceUI();try{await BLE.connect();}catch(e){notify(e.message,true);}finally{deviceBusy=false;}poll();});
+ $('bleDisconnect').addEventListener('click',()=>BLE.disconnect());
+ BLE.onChange(()=>{if(!deviceBusy&&!syncing)poll();});}
+$('saveUpdWifi').addEventListener('click',async()=>{if(!device||deviceBusy)return;deviceBusy=true;deviceUI();try{device.update=await api.updateWifi($('updSsid').value.trim(),$('updPass').value);$('updPass').value='';notify('Wi-Fi des mises à jour enregistré.');}catch(e){notify(e.message,true);}finally{deviceBusy=false;deviceUI();}});
+$('otaFile').addEventListener('change',e=>installFile(e.target.files[0]));
+$('helpButton').addEventListener('click',()=>$('installDialog').showModal());$('closeHelp').addEventListener('click',()=>$('installDialog').close());
+
+/* ---------- Démarrage ---------- */
+document.querySelectorAll('[data-thumb]').forEach(c=>window.EmblemRenderer.draw(c.getContext('2d',{alpha:false}),120,c.dataset.thumb,1.4));
+const wantedCustom=settings.mode==='custom';if(wantedCustom)settings.mode='bmw';ui();requestAnimationFrame(tick);
+loadStoredImage().then(file=>{if(file)return decodeImage(file).then(()=>{$('mediaStatus').textContent='✓ Image retrouvée sur ce téléphone.';if(wantedCustom&&(!device||device.state.mode==='image'))settings.mode='custom';ui();});}).catch(()=>{$('mediaStatus').textContent='Le stockage local des images est indisponible ici. L’essai pour cette session reste possible.';});
+poll();setInterval(poll,4000);if(BLE){prefetch();addEventListener('online',prefetch);}document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});
+})();
+</script></body></html>
