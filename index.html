@@ -58,7 +58,7 @@ function installPart(target,buf,sha,onProgress){if(BLE)return BLE.sendFile(targe
 const api=BLE?{
  status:async()=>BLE.status(),
  setState:p=>BLE.setState(p),
- uploadImage:()=>Promise.reject(new Error('L’envoi de l’image se fait par le Wi-Fi BMW_Shadow.')),
+ uploadImage:async(bytes,onProgress)=>{await BLE.sendFile('image',bytes,hexBytes(await sha256Hex(bytes)),onProgress);return{ok:true,size:bytes.byteLength};},
  ota:async(target,file,onProgress)=>{const buf=await file.arrayBuffer();if(target==='filesystem'&&(buf.byteLength<16||new TextDecoder().decode(new Uint8Array(buf,8,8))!=='littlefs'))throw new Error('Ce fichier n’est pas une image d’interface (littlefs.bin).');const ok=await installPart(target,buf,await sha256Hex(buf),onProgress);return{message:ok===false?'Déjà installé sur l’écran.':target==='firmware'?'Firmware installé. L’écran redémarre.':'Interface installée.'};},
  updateStatus:async()=>BLE.status().update,updateCheck:bleOnly,updateWifi:bleOnly
 }:{

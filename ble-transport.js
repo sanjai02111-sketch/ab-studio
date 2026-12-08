@@ -151,11 +151,11 @@
   const fast = buf => ota.writeValueWithoutResponse ? ota.writeValueWithoutResponse(buf) : ota.writeValue(buf);
   const safe = buf => ota.writeValueWithResponse ? ota.writeValueWithResponse(buf) : ota.writeValue(buf);
 
-  /* target : 'firmware' | 'filesystem' ; data : Uint8Array ; sha : Uint8Array(32). Résout false si déjà identique. */
+  /* target : 'firmware' | 'filesystem' | 'image' ; data : Uint8Array ; sha : Uint8Array(32). Résout false si déjà identique. */
   async function sendFile(target, data, sha, onProgress) {
     if (!ota) throw new Error(cmd ? 'Mettez d’abord l’écran à jour par le Wi-Fi BMW_Shadow : sa version ne reçoit pas de fichier en Bluetooth.' : 'Écran non connecté en Bluetooth.');
     const start = new Uint8Array(38);
-    start[0] = 0xB0; start[1] = target === 'filesystem' ? 1 : 0;
+    start[0] = 0xB0; start[1] = target === 'filesystem' ? 1 : target === 'image' ? 2 : 0;
     new DataView(start.buffer).setUint32(2, data.length, true); start.set(sha, 6);
     failed = 0;
     const ready = otaWait(15000);
@@ -183,6 +183,7 @@
       await safe(new Uint8Array([0xB3]));
       const end = await done;
       if (end !== 2) throw otaErr(end);
+      if (target === 'image') info = { ...info, img: 1 };
       return true;
     } catch (e) {
       try { if (ota) await safe(new Uint8Array([0xB4])); } catch (_) { /* liaison coupée */ }
