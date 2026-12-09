@@ -13,7 +13,12 @@
     12: 'L’écran n’a pas pu préparer sa mémoire.', 13: 'Paquets reçus dans le désordre : réessayez.',
     14: 'Envoi trop rapide pour l’écran : réessayez.', 15: 'Écriture en mémoire impossible.',
     16: 'Fichier abîmé pendant l’envoi : réessayez.', 17: 'Installation refusée par l’écran.',
-    18: 'Envoi interrompu trop longtemps.', 19: 'Ce fichier n’est pas du bon type.'
+    18: 'Envoi interrompu trop longtemps.', 19: 'Ce fichier n’est pas du bon type.',
+    20: 'MicroSD pleine : supprimez des images sur l’écran.'
+  };
+  const MEDIA_ERRORS = {
+    1: 'Demande refusée par l’écran.', 2: 'Image introuvable sur l’écran.',
+    3: 'MicroSD de l’écran indisponible.', 4: 'L’écran est occupé : réessayez dans un instant.'
   };
 
   let device = null, cmd = null, stateChar = null, ota = null;
@@ -57,6 +62,7 @@
     packet = info = null;
     if (pending) { const w = pending; pending = null; clearTimeout(w.timer); w.reject(new Error('Liaison Bluetooth coupée.')); }
     if (otaWaiter) { const w = otaWaiter; otaWaiter = null; w(18, 0); }
+    if (mediaWaiter) { const w = mediaWaiter; mediaWaiter = null; w.fail(new Error('Liaison Bluetooth coupée.')); }
     if (d) { d.removeEventListener('gattserverdisconnected', onLost); try { if (d.gatt.connected) d.gatt.disconnect(); } catch (_) { /* déjà coupé */ } }
   }
 
@@ -101,7 +107,11 @@
       protocol: 1, firmware: i.fw || 'ancienne', transport: 'ble',
       display: { width: 480, height: 480, ready: packet.result !== 4 && i.ready !== 0 },
       state: { mode, brightness: packet.brightness, speed, revision: packet.revision },
-      media: { sd: i.sd !== undefined ? !!i.sd : packet.sd, customImage: !!i.img },
+      media: {
+        sd: i.sd !== undefined ? !!i.sd : packet.sd, customImage: !!i.img,
+        gallery: !!i.gal, count: i.imgs | 0, sel: i.sel | 0, show: i.show | 0,   // galerie : 0.5.0 et plus
+        usedMB: i.mu | 0, totalMB: i.mt | 0   // place sur la microSD (Mo)
+      },
       update: { server: false, state: 'idle', message: '', progress: 0, available: '', wifi: '' }
     };
   }
@@ -132,6 +142,10 @@
   let otaWaiter = null, acked = 0, mtu = 23, failed = 0;
   function onOta(e) {
     const v = e.target.value;
+    if (v.byteLength >= 3 && (v.getUint8(0) === 0xBB || v.getUint8(0) === 0xBC)) {   // galerie
+      if (mediaWaiter) mediaWaiter.take(new Uint8Array(v.buffer, v.byteOffset, v.byteLength));
+      return;
+    }
     if (v.byteLength && v.getUint8(0) === 0xBA) { const i = parseInfo(v); if (i) { info = i; changed(); } return; }
     if (v.byteLength < 8 || v.getUint8(0) !== 0xB1) return;
     const code = v.getUint8(1), written = v.getUint32(2, true);
@@ -191,9 +205,55 @@
     }
   }
 
+  // ---------- Galerie d'images (0.5.0) : [0xB6, sous-commande, argument u32] ----------
+  let mediaWaiter = null;
+  /* accept(octets) : undefined = pas pour nous ; Error = refus ; autre = résultat. */
+  function mediaAsk(packet, accept, ms) {
+    return new Promise((resolve, reject) => {
+      if (!ota) return reject(new Error(cmd ? 'Mettez d’abord l’écran à jour pour gérer ses images.' : 'Écran non connecté en Bluetooth.'));
+      if (mediaWaiter) return reject(new Error('Une demande est déjà en cours.'));
+      const t = setTimeout(() => { mediaWaiter = null; reject(new Error('L’écran ne répond pas.')); }, ms);
+      const done = () => { clearTimeout(t); mediaWaiter = null; };
+      mediaWaiter = {
+        take(bytes) { const r = accept(bytes); if (r === undefined) return; done(); if (r instanceof Error) reject(r); else resolve(r); },
+        fail(err) { done(); reject(err); }
+      };
+      safe(packet).catch(() => { if (mediaWaiter) mediaWaiter.fail(new Error('Envoi Bluetooth refusé.')); });
+    });
+  }
+  function mediaCommand(sub, arg) {
+    const packet = new Uint8Array(6);
+    packet[0] = 0xB6; packet[1] = sub; new DataView(packet.buffer).setUint32(2, arg >>> 0, true);
+    return mediaAsk(packet, b => b[0] === 0xBC && b[1] === sub
+      ? (b[2] === 0 ? true : new Error(MEDIA_ERRORS[b[2]] || 'Refus de l’écran.')) : undefined, 8000);
+  }
+  /* Même forme que GET /api/media/list : { sel, show, items: [{ id, tag }] }.
+     Réponse [0xBB, page u16, nombre de pages u16, JSON], autant d'images par page que le MTU le permet. */
+  async function mediaList() {
+    const out = { sel: 0, show: 0, items: [] };
+    for (let page = 0, pages = 1; page < pages; page++) {
+      const ask = new Uint8Array(6);
+      ask[0] = 0xB6; ask[1] = 4; new DataView(ask.buffer).setUint32(2, page, true);
+      const r = await mediaAsk(ask, b => {
+        if (b[0] === 0xBC && b[1] === 4) return b[2] ? new Error(MEDIA_ERRORS[b[2]] || 'Liste refusée par l’écran.') : undefined;
+        if (b[0] !== 0xBB || b.length < 6 || (b[1] | (b[2] << 8)) !== page) return undefined;
+        try { return { pages: b[3] | (b[4] << 8), data: JSON.parse(new TextDecoder().decode(b.subarray(5))) }; }
+        catch (_) { return new Error('Liste des images abîmée : réessayez.'); }
+      }, 4000);
+      pages = r.pages || 1;
+      out.sel = r.data.sel | 0; out.show = r.data.show | 0;
+      (r.data.items || []).forEach(it => out.items.push({ id: it[0], tag: String(it[1]) }));
+    }
+    return out;
+  }
+
   window.E87Ble = {
     available: !!navigator.bluetooth,
     connect, status, setState, sendFile,
+    mediaList,
+    mediaSelect: id => mediaCommand(1, id),
+    mediaDelete: id => mediaCommand(2, id),
+    mediaSlideshow: seconds => mediaCommand(3, seconds),
     connected: () => !!(cmd && packet),
     disconnect() { close(); changed(); },
     onChange(fn) { listeners.push(fn); }
