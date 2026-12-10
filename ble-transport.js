@@ -109,7 +109,7 @@
       state: { mode, brightness: packet.brightness, speed, revision: packet.revision },
       media: {
         sd: i.sd !== undefined ? !!i.sd : packet.sd, customImage: !!i.img,
-        gallery: !!i.gal, count: i.imgs | 0, sel: i.sel | 0, show: i.show | 0,   // galerie : 0.5.0 et plus
+        gallery: !!i.gal, thumbs: !!i.th, count: i.imgs | 0, sel: i.sel | 0, show: i.show | 0,
         usedMB: i.mu | 0, totalMB: i.mt | 0   // place sur la microSD (Mo)
       },
       update: { server: false, state: 'idle', message: '', progress: 0, available: '', wifi: '' }
@@ -142,7 +142,7 @@
   let otaWaiter = null, acked = 0, mtu = 23, failed = 0;
   function onOta(e) {
     const v = e.target.value;
-    if (v.byteLength >= 3 && (v.getUint8(0) === 0xBB || v.getUint8(0) === 0xBC)) {   // galerie
+    if (v.byteLength >= 3 && [0xBB, 0xBC, 0xBD].includes(v.getUint8(0))) {   // galerie
       if (mediaWaiter) mediaWaiter.take(new Uint8Array(v.buffer, v.byteOffset, v.byteLength));
       return;
     }
@@ -207,18 +207,33 @@
 
   // ---------- Galerie d'images (0.5.0) : [0xB6, sous-commande, argument u32] ----------
   let mediaWaiter = null;
+  let mediaQueue = Promise.resolve();
+  function enqueueMedia(work) {
+    const link = ota;
+    const result = mediaQueue.then(() => {
+      if (link !== ota) throw new Error('Liaison Bluetooth coupée.');
+      return work();
+    });
+    mediaQueue = result.catch(() => {});
+    return result;
+  }
   /* accept(octets) : undefined = pas pour nous ; Error = refus ; autre = résultat. */
   function mediaAsk(packet, accept, ms) {
-    return new Promise((resolve, reject) => {
-      if (!ota) return reject(new Error(cmd ? 'Mettez d’abord l’écran à jour pour gérer ses images.' : 'Écran non connecté en Bluetooth.'));
-      if (mediaWaiter) return reject(new Error('Une demande est déjà en cours.'));
-      const t = setTimeout(() => { mediaWaiter = null; reject(new Error('L’écran ne répond pas.')); }, ms);
-      const done = () => { clearTimeout(t); mediaWaiter = null; };
-      mediaWaiter = {
-        take(bytes) { const r = accept(bytes); if (r === undefined) return; done(); if (r instanceof Error) reject(r); else resolve(r); },
-        fail(err) { done(); reject(err); }
-      };
-      safe(packet).catch(() => { if (mediaWaiter) mediaWaiter.fail(new Error('Envoi Bluetooth refusé.')); });
+    return enqueueMedia(async () => {
+      if (!ota) throw new Error(cmd ? 'Mettez d’abord l’écran à jour pour gérer ses images.' : 'Écran non connecté en Bluetooth.');
+      let timer;
+      try {
+        return await new Promise((resolve, reject) => {
+          timer = setTimeout(() => reject(new Error('L’écran ne répond pas.')), ms);
+          const reply = new Promise(received => {
+            mediaWaiter = {
+              take(bytes) { const r = accept(bytes); if (r instanceof Error) reject(r); else if (r !== undefined) received(r); },
+              fail: reject
+            };
+          });
+          Promise.all([safe(packet), reply]).then(([, r]) => resolve(r), () => reject(new Error('Envoi Bluetooth refusé.')));
+        });
+      } finally { clearTimeout(timer); mediaWaiter = null; }
     });
   }
   function mediaCommand(sub, arg) {
@@ -247,10 +262,32 @@
     return out;
   }
 
+  async function mediaThumb(id) {
+    const pixels = new Uint8Array(120 * 120 * 2);
+    for (let offset = 0; offset < pixels.length;) {
+      const ask = new Uint8Array(10), request = new DataView(ask.buffer);
+      ask[0] = 0xB6; ask[1] = 5;
+      request.setUint32(2, id, true); request.setUint32(6, offset, true);
+      const data = await mediaAsk(ask, b => {
+        if (b[0] === 0xBC && b[1] === 5) return new Error(MEDIA_ERRORS[b[2]] || 'Miniature refusée par l’écran.');
+        if (b[0] !== 0xBD || b.length < 7) return undefined;
+        const header = new DataView(b.buffer, b.byteOffset, b.byteLength);
+        if (header.getUint32(1, true) !== offset) return undefined;
+        if (header.getUint16(5, true) !== pixels.length || b.length === 7 || offset + b.length - 7 > pixels.length)
+          return new Error('Miniature abîmée : réessayez.');
+        return b.slice(7);
+      }, 4000);
+      pixels.set(data, offset);
+      offset += data.length;
+    }
+    return pixels.buffer;
+  }
+
   window.E87Ble = {
     available: !!navigator.bluetooth,
-    connect, status, setState, sendFile,
-    mediaList,
+    connect, status, setState,
+    sendFile: (...args) => enqueueMedia(() => sendFile(...args)),
+    mediaList, mediaThumb,
     mediaSelect: id => mediaCommand(1, id),
     mediaDelete: id => mediaCommand(2, id),
     mediaSlideshow: seconds => mediaCommand(3, seconds),
